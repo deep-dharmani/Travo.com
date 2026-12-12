@@ -23,28 +23,43 @@
 
         <p>
             Thank you for registering with Travo!
-            Please use the verification code below
-            to verify your email address.
+            Please use the verification link below
+            to verify your email address by giving 
+            name :{{ name }}  and password {{ password }}
         </p>
+<div style="background: #f0fff0; padding: 20px;
+            text-align: center; border-radius: 8px;">
 
-        <div style="background: #f0f5ff; padding: 20px;
-                    text-align: center; border-radius: 8px;">
+    <a href="{{ verification_link }}"
+       style="display: inline-block;
+              background: #2563eb;
+              color: rgba(255, 255, 255, 0.438);
+              padding: 14px 28px;
+              text-decoration: none;
+              border-radius: 8px;
+              font-size: 16px;
+              font-weight: bold;">
 
-            <h1 style="color: #2563eb; letter-spacing: 8px;">
-                {{ verification_code }}
-            </h1>
+        Verify My Email
 
-        </div>
+    </a>
 
-        <p style="text-align: center;">
-            This code expires in <strong>10 minutes</strong>.
-        </p>
+</div>
 
-        <p>
-            If you did not request this code, please ignore this email.
-        </p>
+<div style="background: #fff7ed; padding: 15px;
+            border-left: 4px solid #f59f0b67;
+            border-radius: 6px; margin-top: 20px;">
 
-        <hr>
+    <p style="color: #9a3412; margin: 0;">
+        ⚠️ <strong>Didn't register with Travo?</strong>
+        If you did not register for a Travo account, you can request
+        the deletion of this pending registration by simply writing
+        <strong>"yes"</strong> in the <strong>want_delete</strong> field.
+    </p>
+
+</div>
+
+<hr>
 
         <p style="text-align: center; color: gray; font-size: 12px;">
             © 2026 Travo. Your journey, your destination.
