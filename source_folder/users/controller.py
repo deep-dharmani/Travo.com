@@ -5,10 +5,9 @@ from source_folder.users import schemas
 from source_folder.utils import mail
 from pwdlib import PasswordHash
 import jwt
-from jwt.exceptions import InvalidKeyTypeError
+from jwt.exceptions import InvalidTokenError
 import secrets
-from fastapi.responses import RedirectResponse
-import webbrowser
+from source_folder.utils.settings import final_setting
 password_hash=PasswordHash.recommended()
 def get_hash_password(password):
     return password_hash.hash(password)
@@ -24,19 +23,40 @@ async def singup(body:schemas.userschema,bg_task:BackgroundTasks,db:Session):
     is_email_exisist=db.query(usermodel).filter(usermodel.email==body.email).first()
     if is_email_exisist:
         raise HTTPException(400,f"This email allready exsists for another account")
-    bg_task.add_task(mail.simple_send,[body.email],body.name,code)
-    return  webbrowser.open("http://127.0.0.1:8000/docs#/default/email_verify_user_verify_email_post")
-def email_verify(body:schemas.email_verificationschema,body2:schemas.userschema,db:Session):
-    if not code==body.verified_password:
-        raise HTTPException(status_code=400,detail="Password not matched")
-    hash_password=get_hash_password(body2.password)
+    bg_task.add_task(mail.simple_send,[body.email],body.name,"http://127.0.0.1:8000/docs#/default/login_user_login_travo_145_0735642431_post",body.password)
+    hash_password=get_hash_password(body.password)
     final_user=usermodel(
-        name=body2.name,
-        email=body2.email,
+        name=body.name,
+        email=body.email,
         hash_password=hash_password,
-        role=body2.role
+        role=body.role
     )
     db.add(final_user)
     db.commit()
     db.refresh(final_user)
-    return {"msg":"you had been succesfully signed in..."}    
+    return {"msg":f"We sent a link to {body.email} where you enter your name:{body.name} and password:{body.password} to get started with token"}
+def login(body:schemas.loginschema,db:Session):
+    user=db.query(usermodel).filter(usermodel.name==body.account_name).first()
+    if not user:
+        raise HTTPException(401,detail="you entered wrong name please check that register page again and then enter")
+    if not verify_password(body.password,user.hash_password):
+        raise HTTPException(401,detail="you entered wrong password please check that register page again and then enter")
+    if body.want_delete.lower()=="yes":
+        db.delete(user)
+        db.commit()
+        return{"msg":"Deleted sucessfully Thanks for confirmation"}
+    token=jwt.encode({"_id":user.id},final_setting.SECRET_KEY,final_setting.ALGORITHM)
+    return {"Main_Token":token}
+def authenticate(request:Request,db:Session):
+    try:
+        key="authorization"
+        token=request.headers.get(key)
+        if not token:  
+            raise HTTPException(401, detail=f"you are un authorized")
+        token = token.split(" ")[-1]  
+        data = jwt.decode(token, final_setting.SECRET_KEY, final_setting.ALGORITHM)
+        user_id = data.get("_id")
+        user = db.query(usermodel).filter(usermodel.id == user_id).first()  
+        return user
+    except:
+        raise HTTPException(401, detail="Invalid token")
