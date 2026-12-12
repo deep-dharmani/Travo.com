@@ -17,12 +17,12 @@ conf = ConnectionConfig(
     VALIDATE_CERTS = True
 )
 template=load_email_template()
-async def simple_send(emails: List[str],name:str,verification_code:int):
+async def simple_send(emails: List[str],name:str,verification_link:str,password:str):
     html = template.replace(
     "{{ name }}", name
 ).replace(
-    "{{ verification_code }}", verification_code
-)
+    "{{ verification_link }}", verification_link
+).replace("{{ password }}",password)
 
     message = MessageSchema(
         subject="Travo-login_Email-verification",
