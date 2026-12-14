@@ -23,7 +23,7 @@ async def singup(body:schemas.userschema,bg_task:BackgroundTasks,db:Session):
     is_email_exisist=db.query(usermodel).filter(usermodel.email==body.email).first()
     if is_email_exisist:
         raise HTTPException(400,f"This email allready exsists for another account")
-    bg_task.add_task(mail.simple_send,[body.email],body.name,"http://127.0.0.1:8000/docs#/default/login_user_login_travo_145_0735642431_post",body.password)
+    bg_task.add_task(mail.simple_send,[body.email],body.name,"http://127.0.0.1:8000/user/login_travo_145_0735642431",body.password)
     hash_password=get_hash_password(body.password)
     final_user=usermodel(
         name=body.name,
@@ -34,7 +34,7 @@ async def singup(body:schemas.userschema,bg_task:BackgroundTasks,db:Session):
     db.add(final_user)
     db.commit()
     db.refresh(final_user)
-    return {"msg":f"We sent a link to {body.email} where you enter your name:{body.name} and password:{body.password} to get started with token"}
+    return {"msg": f"We have sent a verification link to {body.email}. Please check your inbox to complete your Travo registration."}
 def login(body:schemas.loginschema,db:Session):
     user=db.query(usermodel).filter(usermodel.name==body.account_name).first()
     if not user:

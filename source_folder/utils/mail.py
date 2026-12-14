@@ -1,7 +1,7 @@
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
 from typing import List
 from source_folder.users.model import usermodel
-from source_folder.template.email_template import load_email_template
+from template.email_template import load_email_template
 import secrets
 verification_code = str(secrets.randbelow(900000) + 100000)
 conf = ConnectionConfig(
