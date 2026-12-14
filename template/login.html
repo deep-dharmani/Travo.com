@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travo | Verify Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #090d1a;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: #7055ed;
+            filter: blur(170px);
+            opacity: 0.19;
+            top: -150px;
+            left: -100px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: #087fbb;
+            filter: blur(170px);
+            opacity: 0.12;
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 470px;
+            background: rgba(19, 25, 44, 0.94);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 22px;
+            padding: 42px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #9d8aff;
+        }
+
+        .icon-container {
+            width: 70px;
+            height: 70px;
+            background: rgba(139, 116, 255, 0.13);
+            border: 1px solid rgba(139, 116, 255, 0.25);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 30px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #929db5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #dce1ee;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #11182a;
+            border: 1px solid #303951;
+            border-radius: 10px;
+            outline: none;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #69758d;
+        }
+
+        input:focus {
+            border-color: #9279ff;
+            box-shadow: 0 0 0 3px rgba(146,121,255,0.12);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper button {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a99aff;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .info {
+            background: rgba(139,116,255,0.08);
+            border: 1px solid rgba(139,116,255,0.18);
+            padding: 14px;
+            border-radius: 10px;
+            margin: 25px 0;
+            color: #aab3c9;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .info strong {
+            color: #c1b5ff;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(110deg, #7860ed, #9277ff);
+            color: white;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(120,96,237,0.3);
+        }
+
+        .delete-btn {
+            background: rgba(239,68,68,0.08);
+            border: 1px solid rgba(239,68,68,0.25);
+            color: #f28b8b;
+        }
+
+        .delete-btn:hover {
+            background: rgba(239,68,68,0.16);
+        }
+
+        .message {
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #66728a;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 480px) {
+            .wrapper {
+                padding: 30px 23px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="wrapper">
+
+        <div class="logo">
+            tra<span>vo.</span>
+        </div>
+
+        <div class="icon-container">
+            ✉
+        </div>
+
+        <div class="heading">
+
+            <h1>Verify your account</h1>
+
+            <p>
+                You're almost there! Confirm your account
+                to complete your registration with Travo.
+            </p>
+
+        </div>
+
+        {% if result %}
+            <div class="message">
+                {{ result }}
+            </div>
+        {% endif %}
+
+        <form action="" method="POST">
+
+            <div class="form-group">
+
+                <label for="account_name">Account email or username</label>
+
+                <input
+                    type="text"
+                    id="account_name"
+                    name="account_name"
+                    placeholder="Enter your registered email or username"
+                    required
+                    autocomplete="username"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Account password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button type="button" onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="info">
+                <strong>Before continuing</strong><br>
+                Confirm your account to complete registration.
+                If you no longer want to register, you can
+                cancel your pending registration instead.
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    name="want_delete"
+                    value="not"
+                    class="btn confirm-btn"
+                >
+                    Confirm My Account →
+                </button>
+
+                <button
+                    type="submit"
+                    name="want_delete"
+                    value="yes"
+                    class="btn delete-btn"
+                    onclick="return confirm('Are you sure you want to cancel your pending registration?')"
+                >
+                    Cancel Registration
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="footer">
+            © 2026 Travo. All rights reserved.
+        </div>
+
+    </main>
+
+    <script>
+
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const button = document.querySelector(".password-wrapper button");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
