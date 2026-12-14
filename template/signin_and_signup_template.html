@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travo | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            background: #090d1a;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 18px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #6546e8;
+            filter: blur(180px);
+            opacity: 0.18;
+            top: -200px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #087fbb;
+            filter: blur(180px);
+            opacity: 0.13;
+            bottom: -180px;
+            right: -120px;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 1fr 0.85fr;
+            background: rgba(19, 25, 44, 0.88);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+        }
+
+        /* LEFT SIDE */
+
+        .welcome-section {
+            padding: 55px 45px;
+            background:
+                linear-gradient(145deg, rgba(104,76,221,0.20), rgba(13,22,45,0.5));
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #9d8aff;
+        }
+
+        .welcome-content {
+            margin-top: 90px;
+            margin-bottom: 80px;
+        }
+
+        .welcome-content .tag {
+            color: #a99aff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 span {
+            color: #a99aff;
+        }
+
+        .welcome-content p {
+            color: #a5aec3;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 350px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #d3d8e6;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: rgba(153,132,255,0.13);
+            display: grid;
+            place-items: center;
+            color: #ad9cff;
+            font-size: 17px;
+        }
+
+        .copyright {
+            color: #69748d;
+            font-size: 11px;
+            margin-top: 45px;
+        }
+
+        /* RIGHT SIDE */
+
+        .form-section {
+            padding: 50px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading h2 {
+            font-size: 29px;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #8d98b0;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #d8dced;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #303951;
+            border-radius: 10px;
+            outline: none;
+            background: #11182a;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .form-group input::placeholder {
+            color: #68748d;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #9279ff;
+            box-shadow: 0 0 0 3px rgba(146,121,255,0.12);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #11182a;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9ba6bd;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #7860ed, #9277ff);
+            color: white;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(120,96,237,0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .bottom-text {
+            text-align: center;
+            color: #8994aa;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .bottom-text a {
+            color: #a997ff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success-message {
+            display: flex;
+            gap: 14px;
+            padding: 17px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .message-icon {
+            font-size: 23px;
+        }
+
+        .success-message strong {
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        .success-message p {
+            color: #c1c9d8;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 6px;
+        }
+
+        .success-message span {
+            display: block;
+            color: #8b97ad;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        .error {
+            background: rgba(239,68,68,0.10);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #fca5a5;
+            padding: 12px 14px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 760px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .welcome-section {
+                padding: 30px;
+            }
+
+            .welcome-content {
+                margin: 45px 0 30px;
+            }
+
+            .welcome-content h1 {
+                font-size: 34px;
+            }
+
+            .features {
+                display: none;
+            }
+
+            .copyright {
+                margin-top: 30px;
+            }
+
+            .form-section {
+                padding: 35px 28px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .form-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- LEFT SECTION -->
+
+        <section class="welcome-section">
+
+            <div class="logo">
+                tra<span>vo.</span>
+            </div>
+
+            <div class="welcome-content">
+
+                <div class="tag">Your journey starts here</div>
+
+                <h1>
+                    Travel smarter.<br>
+                    Explore <span>further.</span>
+                </h1>
+
+                <p>
+                    Join Travo and discover a simpler way to connect
+                    with transport services and plan your journeys.
+                </p>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="feature-icon">✦</div>
+                    <span>Discover transport services</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⌁</div>
+                    <span>Manage your travel experience</span>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">↗</div>
+                    <span>One platform, endless journeys</span>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Travo. All rights reserved.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SECTION -->
+
+        <section class="form-section">
+
+            <div class="form-heading">
+
+                <h2>Create account</h2>
+
+                <p>
+                    Get started by creating your Travo account.
+                </p>
+
+            </div>
+
+
+            {% if result and result.msg %}
+
+                <div class="success-message">
+
+                    <div class="message-icon">✉</div>
+
+                    <div>
+                        <strong>Verification email sent!</strong>
+
+                        <p>{{ result.msg }}</p>
+
+                        <span>
+                            Please check your spam folder if you cannot find the email.
+                        </span>
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <form action="/user/signup" method="POST">
+
+                <div class="form-group">
+
+                    <label for="name">Full name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                        autocomplete="name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        required
+                        autocomplete="email"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a strong password"
+                            required
+                            autocomplete="new-password"
+                            minlength="8"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="role">Account type</label>
+
+                    <select id="role" name="role" required>
+
+                        <option value="" disabled selected>
+                            Select your account type
+                        </option>
+
+                        <option value="Passenger">
+                            Passenger
+                        </option>
+
+                        <option value="Transport Owner">
+                            Transport Owner
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Create your account →
+                </button>
+
+            </form>
+
+
+            <div class="bottom-text">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const button = document.querySelector(".password-toggle");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+                button.textContent = "Show";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
