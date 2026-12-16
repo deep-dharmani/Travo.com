@@ -6,10 +6,17 @@ class userschema(BaseModel):
     email:EmailStr
     role:str
 
-class loginschema(BaseModel):
-    account_name:str=" "
-    password:str=" "
-    want_delete:Literal["yes","YES","Yes","YEs","yEs","yES","yeS","not"]="not"
+class final_signup_schema(BaseModel):
+    verified_password:str
+    confirm_email:EmailStr
 class tokenmodel(BaseModel):
     name:str
     email:str
+
+class signinschema(BaseModel):
+    account_name:str
+    account_password:str
+
+class forgotschema(BaseModel):
+    verified_password:str
+    confirm_name:str
