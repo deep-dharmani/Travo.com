@@ -1,71 +1,155 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Travo Email Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <title>Travo - Verify your email</title>
+    <style>
+        /* Dark mode (Apple Mail, iOS, some Outlook / Gmail apps) */
+        @media (prefers-color-scheme: dark) {
+            .bg-page   { background-color: #0b1220 !important; }
+            .bg-card   { background-color: #121c2f !important; }
+            .bg-code   { background-color: #1a2a47 !important; border-color: #3b6fd4 !important; }
+            .bg-note   { background-color: #17243d !important; }
+            .text-main { color: #f1f5fb !important; }
+            .text-body { color: #b4c0d4 !important; }
+            .text-soft { color: #8c9bb4 !important; }
+            .text-code { color: #ffffff !important; }
+        }
+        /* Mobile */
+        @media only screen and (max-width: 480px) {
+            .pad  { padding-left: 22px !important; padding-right: 22px !important; }
+            .code { font-size: 32px !important; letter-spacing: 5px !important; }
+            .h1   { font-size: 24px !important; }
+        }
+        /* Select the whole code with one double-click / tap */
+        .code { -webkit-user-select: all; -moz-user-select: all; user-select: all; }
+    </style>
 </head>
 
-<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 30px;">
+<body class="bg-page" style="margin:0; padding:0; background-color:#eef2f9; -webkit-text-size-adjust:100%;">
 
-    <div style="max-width: 500px; margin: auto; background: white;
-                padding: 30px; border-radius: 10px;">
-
-        <h1 style="text-align: center; color: #2563eb;">
-            TRAVO
-        </h1>
-
-        <h2 style="text-align: center; color: #333;">
-            Verify Your Email
-        </h2>
-
-        <p>Hello {{ name }},</p>
-
-        <p>
-            Thank you for registering with Travo!
-            Please use the verification link below
-            to verify your email address by giving 
-            name :{{ name }}  and password {{ password }}
-        </p>
-<div style="background: #f0fff0; padding: 20px;
-            text-align: center; border-radius: 8px;">
-
-    <a href="{{ verification_link }}"
-       style="display: inline-block;
-              background: #2563eb;
-              color: rgba(255, 255, 255, 0.438);
-              padding: 14px 28px;
-              text-decoration: none;
-              border-radius: 8px;
-              font-size: 16px;
-              font-weight: bold;">
-
-        Verify My Email
-
-    </a>
-
-</div>
-
-<div style="background: #fff7ed; padding: 15px;
-            border-left: 4px solid #f59f0b67;
-            border-radius: 6px; margin-top: 20px;">
-
-    <p style="color: #9a3412; margin: 0;">
-        ⚠️ <strong>Didn't register with Travo?</strong>
-        If you did not register for a Travo account, you can request
-        the deletion of this pending registration by simply writing
-        <strong>"yes"</strong> in the <strong>want_delete</strong> field.
-    </p>
-
-</div>
-
-<hr>
-
-        <p style="text-align: center; color: gray; font-size: 12px;">
-            © 2026 Travo. Your journey, your destination.
-        </p>
-
+    <!-- Preheader: shows in the inbox preview, so the code is visible without opening the email -->
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0; font-size:1px; line-height:1px; color:#eef2f9;">
+    Your Travo verification code is {{ code }}. It expires in 10 minutes.
+    &#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;
     </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-page" style="background-color:#eef2f9;">
+        <tr>
+            <td align="center" style="padding:32px 12px;">
+
+                <!-- CARD -->
+                <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" class="bg-card"
+                    style="width:100%; max-width:560px; background-color:#ffffff; border-radius:16px;">
+
+                    <!-- Top accent bar -->
+                    <tr>
+                        <td style="height:6px; background-color:#1d5fd1; border-radius:16px 16px 0 0; font-size:0; line-height:0;">&nbsp;</td>
+                    </tr>
+
+                    <!-- Wordmark -->
+                    <tr>
+                        <td class="pad" style="padding:30px 40px 0;">
+                            <span class="text-main" style="font-family:Georgia, 'Times New Roman', serif; font-size:26px; font-weight:bold; color:#0a1f44; letter-spacing:1px;">
+                                Travo<span style="color:#1d5fd1;">.</span>
+                            </span>
+                        </td>
+                    </tr>
+
+                    <!-- Heading + intro -->
+                    <tr>
+                        <td class="pad" style="padding:28px 40px 0; font-family:Arial, Helvetica, sans-serif;">
+                            <h1 class="h1 text-main" style="margin:0 0 14px; font-size:28px; line-height:1.25; color:#0a1f44; font-weight:bold;">
+                                Confirm your email
+                            </h1>
+                            <p class="text-body" style="margin:0; font-size:16px; line-height:1.65; color:#4a5a78;">
+                                Hi {{ name }}, welcome to Travo. Enter the code below in the app to finish creating your account.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- CODE BOX -->
+                    <tr>
+                        <td class="pad" style="padding:28px 40px 0;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-code"
+                                style="background-color:#f0f5ff; border:2px dashed #8fb4f5; border-radius:12px;">
+                                <tr>
+                                    <td align="center" style="padding:26px 12px 10px; font-family:Arial, Helvetica, sans-serif;">
+                                        <p class="text-soft" style="margin:0 0 12px; font-size:13px; color:#6b7c99;">
+                                            Your verification code
+                                        </p>
+
+                                        <!-- The code lives in ONE text node so it copies cleanly -->
+                                        <div class="code text-code"
+                                            style="margin:0; font-family:'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; font-size:38px; font-weight:bold; line-height:1.2; letter-spacing:8px; color:#0a1f44; -webkit-user-select:all; user-select:all;">{{ code }}</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="padding:6px 12px 22px; font-family:Arial, Helvetica, sans-serif;">
+                                        <p class="text-soft" style="margin:0; font-size:12.5px; line-height:1.6; color:#6b7c99;">
+                                            Double-click the code (or press and hold on mobile) to select and copy it.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Expiry -->
+                    <tr>
+                        <td class="pad" style="padding:22px 40px 0; font-family:Arial, Helvetica, sans-serif;">
+                            <p class="text-body" style="margin:0; font-size:15px; line-height:1.65; color:#4a5a78;">
+                                This code expires in <strong class="text-main" style="color:#0a1f44;">10 minutes</strong>.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Security note -->
+                    <tr>
+                        <td class="pad" style="padding:22px 40px 0;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-note"
+                                style="background-color:#f5f7fb; border-radius:10px; border-left:4px solid #1d5fd1;">
+                                <tr>
+                                    <td style="padding:14px 18px; font-family:Arial, Helvetica, sans-serif;">
+                                        <p class="text-body" style="margin:0; font-size:13.5px; line-height:1.65; color:#4a5a78;">
+                                            <strong class="text-main" style="color:#0a1f44;">Keep this code private.</strong>
+                                            Travo will never ask you for it by phone, chat or email. If you didn&rsquo;t create an account, you can safely ignore this message.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Sign-off -->
+                    <tr>
+                        <td class="pad" style="padding:30px 40px 34px; font-family:Arial, Helvetica, sans-serif;">
+                            <p class="text-body" style="margin:0; font-size:15px; line-height:1.6; color:#4a5a78;">
+                                See you on board,<br>
+                                <strong class="text-main" style="color:#0a1f44;">The Travo Team</strong>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" class="pad" style="padding:20px 40px 26px; border-top:1px solid #e3e9f3; font-family:Arial, Helvetica, sans-serif;">
+                            <p class="text-soft" style="margin:0; font-size:12px; line-height:1.7; color:#8794ac;">
+                                This is an automated message, please don&rsquo;t reply.<br>
+                                &copy; 2026 Travo. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+                <!-- /CARD -->
+
+            </td>
+        </tr>
+    </table>
 
 </body>
 </html>
