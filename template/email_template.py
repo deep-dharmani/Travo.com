@@ -9,3 +9,11 @@ def load_email_template():
     )
 
     return template_path.read_text(encoding="utf-8")
+
+def load_code_template():
+
+    template_path = (
+        BASE_DIR /"Bus_tickets_arrangement"/"template" / "code_email_template.html"
+    )
+
+    return template_path.read_text(encoding="utf-8")
