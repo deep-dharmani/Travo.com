@@ -1,7 +1,7 @@
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
 from typing import List
 from source_folder.users.model import usermodel
-from template.email_template import load_email_template
+from template.email_template import load_email_template,load_code_template
 import secrets
 verification_code = str(secrets.randbelow(900000) + 100000)
 conf = ConnectionConfig(
@@ -17,12 +17,30 @@ conf = ConnectionConfig(
     VALIDATE_CERTS = True
 )
 template=load_email_template()
-async def simple_send(emails: List[str],name:str,verification_link:str,password:str):
+template_2=load_code_template()
+async def simple_send(emails: List[str],name:str,verification_code:str):
     html = template.replace(
     "{{ name }}", name
 ).replace(
-    "{{ verification_link }}", verification_link
-).replace("{{ password }}",password)
+    "{{ code }}", verification_code
+)
+
+    message = MessageSchema(
+        subject="Travo-login_Email-verification",
+        recipients=emails,
+        body=html,
+        subtype=MessageType.html)
+
+    fm = FastMail(conf)
+    await fm.send_message(message)
+    return {"msg":"mail has been sent successfully"}
+
+async def code_send(emails: List[str],name:str,verification_code:str):
+    html = template_2.replace(
+    "{{ name }}", name
+).replace(
+    "{{ code }}", verification_code
+)
 
     message = MessageSchema(
         subject="Travo-login_Email-verification",
