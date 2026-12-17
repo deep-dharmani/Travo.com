@@ -70,7 +70,8 @@ def final_signup(body:schemas.final_signup_schema,db:Session):
     db.delete(account_info)
     db.commit()
     db.refresh(verified_user)
-    return {"msg":"Succesfully account created..."}
+    access=create_token_access(verified_user.id)
+    return {"msg":"Succesfully account created...","access":access}
 
 def signin(body:schemas.signinschema,db:Session):
     account_info=db.query(Verified_users).filter(Verified_users.name==body.account_name).first()
@@ -78,7 +79,8 @@ def signin(body:schemas.signinschema,db:Session):
         raise HTTPException(404,detail=f"There is no any account with {body.account_name}")
     if not verify_password(body.account_password,account_info.hash_password):
         raise HTTPException(400,detail=f"Wrong password is entered for {body.account_name}")
-    return {"msg":"Successfully signed in..."}
+    access=create_token_access(account_info.id)
+    return {"msg":"Successfully signed in...","access":access}
 
 def forgot(body:schemas.forgotschema,db:Session):
     account=db.query(Verified_users).filter(Verified_users.name==body.confirm_name).first()
@@ -91,19 +93,9 @@ def forgot(body:schemas.forgotschema,db:Session):
         return {"massege":"Your OTP has been expired"}
     db.delete(otp_info)
     db.commit()
-    return {"show_signin":True,"msg":"Successfully signed in..."}
+    access=create_token_access(account.id)
+    return {"show_signin":True,"msg":"Successfully signed in...","access":access}
 
-def authenticate(request:Request,db:Session):
-    try:
-        key="authorization"
-        token=request.headers.get(key)
-        if not token:  
-            raise HTTPException(401, detail=f"you are un authorized")
-        token = token.split(" ")[-1]  
-        data = jwt.decode(token, final_setting.SECRET_KEY, final_setting.ALGORITHM)
-        user_id = data.get("_id")
-        user = db.query(usermodel).filter(usermodel.id == user_id).first()  
-        return user
-    except InvalidTokenError:
-        raise HTTPException(401, detail="Invalid token")
-
+def create_token_access(user_id:int):
+    pay_load={"sub":user_id}
+    return jwt.encode(pay_load,final_setting.SECRET_KEY,final_setting.ALGORITHM)
