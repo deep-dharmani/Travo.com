@@ -16,7 +16,13 @@
 
         body {
             min-height: 100vh;
-            background: #080d18;
+            background:
+                linear-gradient(
+                    rgba(5, 10, 20, 0.70),
+                    rgba(5, 10, 20, 0.82)
+                ),
+                url("https://www.axoncapitallogistics.com/assets/coach-bus-Cb7rKlSS.jpg")
+                center / cover fixed no-repeat;
             color: #f1f5f9;
             display: flex;
             justify-content: center;
@@ -30,15 +36,25 @@
             min-height: 650px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            background: #101827;
+            background: rgba(16, 24, 39, 0.93);
+            backdrop-filter: blur(8px);
             border: 1px solid #263449;
             border-radius: 18px;
             overflow: hidden;
             box-shadow: 0 25px 80px rgba(0,0,0,.45);
         }
 
+        /* LEFT SIDEBAR */
+
         .branding {
-            background: linear-gradient(145deg, #101f35, #0b1423);
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(8, 13, 24, 0.65),
+                    rgba(8, 13, 24, 0.88)
+                ),
+                url("https://www.axoncapitallogistics.com/assets/coach-bus-Cb7rKlSS.jpg")
+                center / cover no-repeat;
             padding: 55px 45px;
             display: flex;
             flex-direction: column;
@@ -60,22 +76,25 @@
         }
 
         .branding-content p {
-            color: #91a2b8;
+            color: #d1d9e5;
             line-height: 1.8;
             font-size: 15px;
             max-width: 340px;
         }
 
         .branding-footer {
-            color: #64748b;
+            color: #b0bfd1;
             font-size: 12px;
         }
+
+        /* RIGHT PANEL */
 
         .main {
             padding: 55px 45px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(16, 24, 39, 0.88);
         }
 
         .form-box {
@@ -99,7 +118,7 @@
         }
 
         .description {
-            color: #8fa0b6;
+            color: #a8b6c9;
             font-size: 14px;
             line-height: 1.7;
             margin-bottom: 30px;
@@ -175,7 +194,7 @@
         }
 
         .method-card span {
-            color: #8799b0;
+            color: #a2b0c3;
             font-size: 12px;
         }
 
@@ -208,7 +227,7 @@
 
         .switch {
             text-align: center;
-            color: #8293a9;
+            color: #a2b0c3;
             font-size: 13px;
             margin-top: 23px;
         }
@@ -218,7 +237,16 @@
             text-decoration: none;
         }
 
+        .switch a:hover {
+            color: #a1ddff;
+            text-decoration: underline;
+        }
+
         @media(max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
             .wrapper {
                 grid-template-columns: 1fr;
             }
@@ -251,11 +279,15 @@
 
 <div class="wrapper">
 
+    <!-- LEFT SIDEBAR -->
+
     <section class="branding">
+
         <div class="logo">TRAVO.</div>
 
         <div class="branding-content">
             <h1>Travel smarter.<br>Go further.</h1>
+
             <p>
                 Your journeys, your transport, your experience.
                 Everything starts with TRAVO.
@@ -265,9 +297,14 @@
         <div class="branding-footer">
             © 2026 TRAVO
         </div>
+
     </section>
 
+
+    <!-- RIGHT PANEL -->
+
     <section class="main">
+
         <div class="form-box">
 
             {% if result %}
@@ -280,19 +317,29 @@
                 <div class="message">{{ msg }}</div>
             {% endif %}
 
+
+            <!-- SIGN IN ACCOUNT NAME -->
+
             {% if show_signin %}
 
                 <div id="account-section">
+
                     <div class="top-label">Account access</div>
+
                     <h2>Welcome back</h2>
+
                     <p class="description">
                         Enter your account name to continue to your TRAVO account.
                     </p>
 
                     <label>Account name</label>
-                    <input type="text" id="account-name"
-                           placeholder="Your account name"
-                           autocomplete="username">
+
+                    <input
+                        type="text"
+                        id="account-name"
+                        placeholder="Your account name"
+                        autocomplete="username"
+                    >
 
                     <button type="button" onclick="showMethods()">
                         Continue
@@ -302,157 +349,307 @@
                         New to TRAVO?
                         <a href="/user/signup">Create an account</a>
                     </div>
+
                 </div>
 
+
+                <!-- SIGN IN METHODS -->
+
                 <div id="method-section" class="hidden">
-                    <span class="back" onclick="backToAccount()">← Back</span>
+
+                    <span class="back" onclick="backToAccount()">
+                        ← Back
+                    </span>
 
                     <div class="top-label">Sign in</div>
+
                     <h2>Choose a method</h2>
+
                     <p class="description">
                         Select how you want to access your account.
                     </p>
 
                     <div class="method-card" onclick="showPassword()">
+
                         <strong>Enter Password</strong>
-                        <span>Continue with your account password.</span>
+
+                        <span>
+                            Continue with your account password.
+                        </span>
+
                     </div>
 
-                    <div class="method-card"
-                         onclick="showEmailVerification()">
+                    <div
+                        class="method-card"
+                        onclick="showEmailVerification()"
+                    >
+
                         <strong>Verify via Email</strong>
-                        <span>Receive a one-time verification code.</span>
+
+                        <span>
+                            Receive a one-time verification code.
+                        </span>
+
                     </div>
+
                 </div>
 
-                <div id="password-section" class="hidden">
-                    <span class="back" onclick="backToMethods()">← Back</span>
 
-                    <div class="top-label">Password authentication</div>
+                <!-- PASSWORD SIGN IN -->
+
+                <div id="password-section" class="hidden">
+
+                    <span class="back" onclick="backToMethods()">
+                        ← Back
+                    </span>
+
+                    <div class="top-label">
+                        Password authentication
+                    </div>
+
                     <h2>Enter password</h2>
+
                     <p class="description">
                         Enter your password to sign in.
                     </p>
 
                     <form action="/user/signin" method="post">
-                        <input type="hidden" name="account_name"
-                               id="password-account-name">
+
+                        <input
+                            type="hidden"
+                            name="account_name"
+                            id="password-account-name"
+                        >
 
                         <label>Account password</label>
-                        <input type="password" name="account_password"
-                               placeholder="Enter your password" required>
 
-                        <button type="submit">Sign In</button>
+                        <input
+                            type="password"
+                            name="account_password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button type="submit">
+                            Sign In
+                        </button>
+
                     </form>
+
                 </div>
 
-                <div id="email-section" class="hidden">
-                    <span class="back" onclick="backToMethods()">← Back</span>
 
-                    <div class="top-label">Email authentication</div>
+                <!-- EMAIL VERIFICATION REQUEST -->
+
+                <div id="email-section" class="hidden">
+
+                    <span class="back" onclick="backToMethods()">
+                        ← Back
+                    </span>
+
+                    <div class="top-label">
+                        Email authentication
+                    </div>
+
                     <h2>Verify your email</h2>
+
                     <p class="description">
                         We'll send a verification code to the email
                         associated with your account.
                     </p>
 
-                    <form action="/user/signin/forgot_password"
-                          method="post">
-                        <input type="hidden" name="account_name"
-                               id="email-account-name">
+                    <form
+                        action="/user/signin/forgot_password"
+                        method="post"
+                    >
 
-                        <button type="submit">Send Verification Code</button>
+                        <input
+                            type="hidden"
+                            name="account_name"
+                            id="email-account-name"
+                        >
+
+                        <button type="submit">
+                            Send Verification Code
+                        </button>
+
                     </form>
+
                 </div>
+
+
+            <!-- FORGOT PASSWORD OTP VERIFICATION -->
 
             {% elif show_verification_forgot %}
 
-                <div class="top-label">Email verification</div>
+                <div class="top-label">
+                    Email verification
+                </div>
+
                 <h2>Check your inbox</h2>
+
                 <p class="description">
                     Enter the six-digit code sent to your registered email.
                 </p>
 
-                <form action="/user/signin/forgot_password/verify"
-                      method="post">
+                <form
+                    action="/user/signin/forgot_password/verify"
+                    method="post"
+                >
 
-                    <!-- FIXED: This must match account_name in your POST route -->
-                    <input type="hidden" name="account_name"
-                           value="{{ account_name }}">
+                    <input
+                        type="hidden"
+                        name="account_name"
+                        value="{{ account_name }}"
+                    >
 
                     <label>Verification code</label>
-                    <input type="text" name="verified_password"
-                           placeholder="Enter your 6-digit code"
-                           inputmode="numeric" maxlength="6" required>
 
-                    <button type="submit">Verify Code</button>
+                    <input
+                        type="text"
+                        name="verified_password"
+                        placeholder="Enter your 6-digit code"
+                        inputmode="numeric"
+                        maxlength="6"
+                        required
+                    >
+
+                    <button type="submit">
+                        Verify Code
+                    </button>
+
                 </form>
+
+
+            <!-- SIGNUP VERIFICATION -->
 
             {% elif show_verification %}
 
-                <div class="top-label">Signup verification</div>
+                <div class="top-label">
+                    Signup verification
+                </div>
+
                 <h2>Verify your account</h2>
+
                 <p class="description">
                     Enter the verification code sent to your email.
                 </p>
 
-                <!-- Keep your existing signup verification fields and
-                     form action here if they differ from this example. -->
+                <form
+                    action="/user/final_signup_travo_145_0735642431"
+                    method="post"
+                >
 
-                <form action="/user/final_signup_travo_145_0735642431"
-                      method="post">
                     <label>Verification code</label>
-                    <input type="text" name="verified_password"
-                           placeholder="Enter verification code" required>
 
-                    <button type="submit">Verify Account</button>
+                    <input
+                        type="text"
+                        name="verified_password"
+                        placeholder="Enter verification code"
+                        required
+                    >
+
+                    <button type="submit">
+                        Verify Account
+                    </button>
+
                 </form>
+
+
+            <!-- SIGNUP PAGE -->
 
             {% else %}
 
                 <div class="top-label">Join TRAVO</div>
+
                 <h2>Create account</h2>
+
                 <p class="description">
                     Create your account and start exploring.
                 </p>
 
-                <!-- Match these field names to your existing userschema. -->
                 <form action="/user/signup" method="post">
 
                     <label>Full name</label>
-                    <input type="text" name="name"
-                           placeholder="Enter your name" required>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
 
                     <label>Email address</label>
-                    <input type="email" name="email"
-                           placeholder="Enter your email" required>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
 
                     <label>Password</label>
-                    <input type="password" name="password"
-                           placeholder="Create a password" required>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
 
                     <label>Account type</label>
+
                     <select name="role" required>
-                        <option value="">Select account type</option>
-                        <option value="Passenger">Passenger</option>
-                        <option value="Business">Business</option>
+
+                        <option value="">
+                            Select account type
+                        </option>
+
+                        <option value="Passenger">
+                            Passenger
+                        </option>
+
+                        <option value="Business">
+                            Business
+                        </option>
+
                     </select>
 
-                    <button type="submit">Create Account</button>
+                    <button type="submit">
+                        Create Account
+                    </button>
+
                 </form>
+
+                <!-- SIGN IN LINK: NOW IN THE CORRECT PLACE -->
+
+                <div class="switch">
+                    Already have an account?
+                    <a href="/user/signin">Sign In</a>
+                </div>
 
             {% endif %}
 
         </div>
+
     </section>
 
 </div>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
+
     let selectedAccountName = "";
 
+
     function showMethods() {
-        const name = document.getElementById("account-name").value.trim();
+
+        const name = document
+            .getElementById("account-name")
+            .value
+            .trim();
 
         if (!name) {
             alert("Please enter your account name.");
@@ -461,36 +658,80 @@
 
         selectedAccountName = name;
 
-        document.getElementById("account-section").classList.add("hidden");
-        document.getElementById("method-section").classList.remove("hidden");
+        document
+            .getElementById("account-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("method-section")
+            .classList.remove("hidden");
+
     }
+
 
     function showPassword() {
-        document.getElementById("method-section").classList.add("hidden");
-        document.getElementById("password-section").classList.remove("hidden");
 
-        document.getElementById("password-account-name").value =
-            selectedAccountName;
+        document
+            .getElementById("method-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("password-section")
+            .classList.remove("hidden");
+
+        document
+            .getElementById("password-account-name")
+            .value = selectedAccountName;
+
     }
+
 
     function showEmailVerification() {
-        document.getElementById("method-section").classList.add("hidden");
-        document.getElementById("email-section").classList.remove("hidden");
 
-        document.getElementById("email-account-name").value =
-            selectedAccountName;
+        document
+            .getElementById("method-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("email-section")
+            .classList.remove("hidden");
+
+        document
+            .getElementById("email-account-name")
+            .value = selectedAccountName;
+
     }
+
 
     function backToAccount() {
-        document.getElementById("method-section").classList.add("hidden");
-        document.getElementById("account-section").classList.remove("hidden");
+
+        document
+            .getElementById("method-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("account-section")
+            .classList.remove("hidden");
+
     }
 
+
     function backToMethods() {
-        document.getElementById("password-section").classList.add("hidden");
-        document.getElementById("email-section").classList.add("hidden");
-        document.getElementById("method-section").classList.remove("hidden");
+
+        document
+            .getElementById("password-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("email-section")
+            .classList.add("hidden");
+
+        document
+            .getElementById("method-section")
+            .classList.remove("hidden");
+
     }
+
 </script>
 
 </body>
