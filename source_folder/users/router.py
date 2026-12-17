@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,status,Request,BackgroundTasks,HTTPException
+from fastapi import APIRouter,Depends,status,Request,BackgroundTasks,HTTPException,Response
 from source_folder.users import controller
 from sqlalchemy.orm import Session
 from source_folder.users import schemas
@@ -41,9 +41,17 @@ def final_signup(request:Request,verified_password:str=Form(...),confirm_email:s
 def signin(request:Request):
     return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",context={"show_signin":True})
 @user_routes.post("/signin")
-def signin(request:Request,account_name:str=Form(...),account_password:str=Form(...),db:Session=Depends(get_db)):
+def signin(request:Request,response:Response,account_name:str=Form(...),account_password:str=Form(...),db:Session=Depends(get_db)):
     body=schemas.signinschema(account_name=account_name,account_password=account_password)
     result=controller.signin(body,db)
+    response.set_cookie(
+    key="access_token",
+    value=result["access"],
+    httponly=True,
+    secure=False,
+    samesite="lax",
+    max_age=3600
+)
     return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",context={"show_password":True,"account_name": account_name,"result":result})
 
 
@@ -72,7 +80,7 @@ def verify(request:Request,account_name:str=Form(...),verified_password:str=Form
     body=schemas.forgotschema(confirm_name=account_name,verified_password=verified_password)
     result=controller.forgot(body,db)
     return templates.TemplateResponse(request=request,name="signin_and_signup_template.html"\
-,context={"show_verification_forgot": True,"account_name": account_name,"msg":result})
+,context={"show_verification_forgot": True,"account_name": account_name,"result":result})
 
 
 @user_routes.get("/signin/options")
