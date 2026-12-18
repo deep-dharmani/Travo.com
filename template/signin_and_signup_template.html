@@ -17,10 +17,7 @@
         body {
             min-height: 100vh;
             background:
-                linear-gradient(
-                    rgba(5, 10, 20, 0.70),
-                    rgba(5, 10, 20, 0.82)
-                ),
+                linear-gradient(rgba(5, 10, 20, 0.70), rgba(5, 10, 20, 0.82)),
                 url("https://www.axoncapitallogistics.com/assets/coach-bus-Cb7rKlSS.jpg")
                 center / cover fixed no-repeat;
             color: #f1f5f9;
@@ -44,15 +41,9 @@
             box-shadow: 0 25px 80px rgba(0,0,0,.45);
         }
 
-        /* LEFT SIDEBAR */
-
         .branding {
             background:
-                linear-gradient(
-                    145deg,
-                    rgba(8, 13, 24, 0.65),
-                    rgba(8, 13, 24, 0.88)
-                ),
+                linear-gradient(145deg, rgba(8, 13, 24, 0.65), rgba(8, 13, 24, 0.88)),
                 url("https://www.axoncapitallogistics.com/assets/coach-bus-Cb7rKlSS.jpg")
                 center / cover no-repeat;
             padding: 55px 45px;
@@ -86,8 +77,6 @@
             color: #b0bfd1;
             font-size: 12px;
         }
-
-        /* RIGHT PANEL */
 
         .main {
             padding: 55px 45px;
@@ -279,8 +268,6 @@
 
 <div class="wrapper">
 
-    <!-- LEFT SIDEBAR -->
-
     <section class="branding">
 
         <div class="logo">TRAVO.</div>
@@ -301,8 +288,6 @@
     </section>
 
 
-    <!-- RIGHT PANEL -->
-
     <section class="main">
 
         <div class="form-box">
@@ -318,7 +303,7 @@
             {% endif %}
 
 
-            <!-- SIGN IN ACCOUNT NAME -->
+            <!-- SIGN IN -->
 
             {% if show_signin %}
 
@@ -357,9 +342,7 @@
 
                 <div id="method-section" class="hidden">
 
-                    <span class="back" onclick="backToAccount()">
-                        ← Back
-                    </span>
+                    <span class="back" onclick="backToAccount()">← Back</span>
 
                     <div class="top-label">Sign in</div>
 
@@ -370,26 +353,13 @@
                     </p>
 
                     <div class="method-card" onclick="showPassword()">
-
                         <strong>Enter Password</strong>
-
-                        <span>
-                            Continue with your account password.
-                        </span>
-
+                        <span>Continue with your account password.</span>
                     </div>
 
-                    <div
-                        class="method-card"
-                        onclick="showEmailVerification()"
-                    >
-
+                    <div class="method-card" onclick="showEmailVerification()">
                         <strong>Verify via Email</strong>
-
-                        <span>
-                            Receive a one-time verification code.
-                        </span>
-
+                        <span>Receive a one-time verification code.</span>
                     </div>
 
                 </div>
@@ -399,13 +369,9 @@
 
                 <div id="password-section" class="hidden">
 
-                    <span class="back" onclick="backToMethods()">
-                        ← Back
-                    </span>
+                    <span class="back" onclick="backToMethods()">← Back</span>
 
-                    <div class="top-label">
-                        Password authentication
-                    </div>
+                    <div class="top-label">Password authentication</div>
 
                     <h2>Enter password</h2>
 
@@ -430,9 +396,7 @@
                             required
                         >
 
-                        <button type="submit">
-                            Sign In
-                        </button>
+                        <button type="submit">Sign In</button>
 
                     </form>
 
@@ -443,13 +407,9 @@
 
                 <div id="email-section" class="hidden">
 
-                    <span class="back" onclick="backToMethods()">
-                        ← Back
-                    </span>
+                    <span class="back" onclick="backToMethods()">← Back</span>
 
-                    <div class="top-label">
-                        Email authentication
-                    </div>
+                    <div class="top-label">Email authentication</div>
 
                     <h2>Verify your email</h2>
 
@@ -458,10 +418,7 @@
                         associated with your account.
                     </p>
 
-                    <form
-                        action="/user/signin/forgot_password"
-                        method="post"
-                    >
+                    <form action="/user/signin/forgot_password" method="post">
 
                         <input
                             type="hidden"
@@ -469,9 +426,7 @@
                             id="email-account-name"
                         >
 
-                        <button type="submit">
-                            Send Verification Code
-                        </button>
+                        <button type="submit">Send Verification Code</button>
 
                     </form>
 
@@ -482,9 +437,7 @@
 
             {% elif show_verification_forgot %}
 
-                <div class="top-label">
-                    Email verification
-                </div>
+                <div class="top-label">Email verification</div>
 
                 <h2>Check your inbox</h2>
 
@@ -492,10 +445,7 @@
                     Enter the six-digit code sent to your registered email.
                 </p>
 
-                <form
-                    action="/user/signin/forgot_password/verify"
-                    method="post"
-                >
+                <form action="/user/signin/forgot_password/verify" method="post">
 
                     <input
                         type="hidden"
@@ -514,9 +464,7 @@
                         required
                     >
 
-                    <button type="submit">
-                        Verify Code
-                    </button>
+                    <button type="submit">Verify Code</button>
 
                 </form>
 
@@ -525,14 +473,13 @@
 
             {% elif show_verification %}
 
-                <div class="top-label">
-                    Signup verification
-                </div>
+                <div class="top-label">Signup verification</div>
 
                 <h2>Verify your account</h2>
 
                 <p class="description">
-                    Enter the verification code sent to your email.
+                    Enter your registered email and the verification code
+                    sent to that email.
                 </p>
 
                 <form
@@ -540,18 +487,28 @@
                     method="post"
                 >
 
+                    <label>Confirm email address</label>
+
+                    <input
+                        type="email"
+                        name="confirm_email"
+                        value="{{ confirm_email if confirm_email is defined else '' }}"
+                        placeholder="Enter your registered email"
+                        required
+                    >
+
                     <label>Verification code</label>
 
                     <input
                         type="text"
                         name="verified_password"
                         placeholder="Enter verification code"
+                        inputmode="numeric"
+                        maxlength="6"
                         required
                     >
 
-                    <button type="submit">
-                        Verify Account
-                    </button>
+                    <button type="submit">Verify Account</button>
 
                 </form>
 
@@ -600,28 +557,14 @@
                     <label>Account type</label>
 
                     <select name="role" required>
-
-                        <option value="">
-                            Select account type
-                        </option>
-
-                        <option value="Passenger">
-                            Passenger
-                        </option>
-
-                        <option value="Business">
-                            Business
-                        </option>
-
+                        <option value="">Select account type</option>
+                        <option value="Passenger">Passenger</option>
+                        <option value="Business">Business</option>
                     </select>
 
-                    <button type="submit">
-                        Create Account
-                    </button>
+                    <button type="submit">Create Account</button>
 
                 </form>
-
-                <!-- SIGN IN LINK: NOW IN THE CORRECT PLACE -->
 
                 <div class="switch">
                     Already have an account?
@@ -637,12 +580,9 @@
 </div>
 
 
-<!-- JAVASCRIPT -->
-
 <script>
 
     let selectedAccountName = "";
-
 
     function showMethods() {
 
@@ -658,78 +598,44 @@
 
         selectedAccountName = name;
 
-        document
-            .getElementById("account-section")
-            .classList.add("hidden");
-
-        document
-            .getElementById("method-section")
-            .classList.remove("hidden");
-
+        document.getElementById("account-section").classList.add("hidden");
+        document.getElementById("method-section").classList.remove("hidden");
     }
 
 
     function showPassword() {
 
-        document
-            .getElementById("method-section")
-            .classList.add("hidden");
+        document.getElementById("method-section").classList.add("hidden");
+        document.getElementById("password-section").classList.remove("hidden");
 
-        document
-            .getElementById("password-section")
-            .classList.remove("hidden");
-
-        document
-            .getElementById("password-account-name")
-            .value = selectedAccountName;
-
+        document.getElementById("password-account-name").value =
+            selectedAccountName;
     }
 
 
     function showEmailVerification() {
 
-        document
-            .getElementById("method-section")
-            .classList.add("hidden");
+        document.getElementById("method-section").classList.add("hidden");
+        document.getElementById("email-section").classList.remove("hidden");
 
-        document
-            .getElementById("email-section")
-            .classList.remove("hidden");
-
-        document
-            .getElementById("email-account-name")
-            .value = selectedAccountName;
-
+        document.getElementById("email-account-name").value =
+            selectedAccountName;
     }
 
 
     function backToAccount() {
 
-        document
-            .getElementById("method-section")
-            .classList.add("hidden");
-
-        document
-            .getElementById("account-section")
-            .classList.remove("hidden");
-
+        document.getElementById("method-section").classList.add("hidden");
+        document.getElementById("account-section").classList.remove("hidden");
     }
 
 
     function backToMethods() {
 
-        document
-            .getElementById("password-section")
-            .classList.add("hidden");
+        document.getElementById("password-section").classList.add("hidden");
+        document.getElementById("email-section").classList.add("hidden");
 
-        document
-            .getElementById("email-section")
-            .classList.add("hidden");
-
-        document
-            .getElementById("method-section")
-            .classList.remove("hidden");
-
+        document.getElementById("method-section").classList.remove("hidden");
     }
 
 </script>
