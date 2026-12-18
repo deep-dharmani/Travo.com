@@ -12,11 +12,11 @@ class usermodel(base):
     created=Column(DateTime(timezone=True),server_default=func.now())
     email_verified=Column(Boolean)
 class OTPmodel(base):
-    __tablename__="All_OTP's"
+    __tablename__="All_OTP"
     id =Column(Integer,primary_key=True,index=True)
     email=Column(String(255),nullable=False,unique=True)
     otp_hash=Column(String(255),nullable=False)
-    expires_at = datetime.now(timezone.utc) + timedelta(minutes=10)
+    expires_at = Column(DateTime(timezone=True),nullable=False)
 
 class Verified_users(base):
     __tablename__="All_verified_users"
@@ -27,3 +27,4 @@ class Verified_users(base):
     role=Column(String,nullable=False)
     created=Column(DateTime(timezone=True),server_default=func.now())
     email_verified=Column(Boolean)
+    bussiness=Column(String)
