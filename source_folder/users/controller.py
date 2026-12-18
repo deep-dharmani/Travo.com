@@ -1,4 +1,4 @@
-from fastapi import HTTPException,Request,Header,BackgroundTasks
+from fastapi import HTTPException,Request,BackgroundTasks,Depends
 from sqlalchemy.orm import Session
 from source_folder.users.model import usermodel,OTPmodel,Verified_users
 from source_folder.users import schemas
@@ -10,6 +10,7 @@ import secrets
 import string
 from source_folder.utils.settings import final_setting
 from datetime import datetime,timezone,timedelta
+from source_folder.utils.db import get_db
 
 password_hash=PasswordHash.recommended()
 def get_hash_password(password):
@@ -26,6 +27,11 @@ async def singup(body:schemas.userschema,bg_task:BackgroundTasks,db:Session):
     is_email_exisist=db.query(Verified_users).filter(Verified_users.email==body.email).count()
     if is_email_exisist > 3:
         raise HTTPException(400,f"Account limit for that email allready completed")
+    otp_proccess=db.query(OTPmodel).filter(OTPmodel.email==body.email).first()
+    if otp_proccess:
+        db.delete(otp_proccess)
+        db.commit()
+        raise HTTPException(400,f"OTP of that email:{body.email} is already in proccess")
     hash_otp=get_hash_password(code)
     otp=OTPmodel(email=body.email,otp_hash=hash_otp,expires_at=datetime.now(timezone.utc) + timedelta(minutes=10))
     db.add(otp)
@@ -49,7 +55,7 @@ async def singup(body:schemas.userschema,bg_task:BackgroundTasks,db:Session):
 def final_signup(body:schemas.final_signup_schema,db:Session):
     otp_info=db.query(OTPmodel).filter(OTPmodel.email==body.confirm_email).first()
     if not otp_info:
-        raise HTTPException(400,"Please enter correct email")
+        raise HTTPException(400,"Please enter correct email or try again for sign in from back")
     account_info=db.query(usermodel).filter(usermodel.email==otp_info.email,usermodel.email_verified==False).first()
     if datetime.now(timezone.utc) > otp_info.expires_at:
         db.delete(account_info)
@@ -63,7 +69,8 @@ def final_signup(body:schemas.final_signup_schema,db:Session):
         email=account_info.email,
         hash_password=account_info.hash_password,
         role=account_info.role,
-        email_verified=True
+        email_verified=True,
+        bussiness=None
     )
     db.add(verified_user)
     db.delete(otp_info)
@@ -97,5 +104,17 @@ def forgot(body:schemas.forgotschema,db:Session):
     return {"show_signin":True,"msg":"Successfully signed in...","access":access}
 
 def create_token_access(user_id:int):
-    pay_load={"sub":user_id}
+    pay_load={"sub":str(user_id)}
     return jwt.encode(pay_load,final_setting.SECRET_KEY,final_setting.ALGORITHM)
+
+def authenticate(request:Request,db:Session=Depends(get_db)):
+    try:
+        token = request.cookies.get("access_token")
+        if not token:
+            raise HTTPException(401,"You are unauthorized")
+        data=jwt.decode(token,final_setting.SECRET_KEY,[final_setting.ALGORITHM])
+        user_id=int(data.get("sub"))
+        user=db.query(Verified_users).filter(Verified_users.id==user_id).first()
+        return user
+    except InvalidTokenError:
+        raise HTTPException(401,"you are unauthorized")
