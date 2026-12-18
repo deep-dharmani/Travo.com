@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(5, 10, 20, 0.78),
+                    rgba(5, 10, 20, 0.88)
+                ),
+                url("/static/images/travo-road.jpg");
+        
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        
+            color: #f8fafc;
+        }
+
+        header {
+            height: 85px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #10131b;
+            border-bottom: 1px solid #222633;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #38bdf8;
+        }
+
+        .profile {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            margin-bottom: 40px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Destination Search */
+
+        .search-section {
+            margin-bottom: 45px;
+        }
+
+        .search-section h2 {
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #151923;
+            border: 1px solid #303746;
+            border-radius: 12px;
+            padding: 12px;
+            transition: 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.08);
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #303746;
+            border-radius: 8px;
+            outline: none;
+            background: #10141d;
+            color: white;
+            font-size: 15px;
+        }
+
+        .search-box input::placeholder {
+            color: #64748b;
+        }
+
+        .search-box button {
+            border: none;
+            background: #0284c7;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #0369a1;
+        }
+
+        /* Business Section */
+
+        .business-section {
+            background: linear-gradient(135deg, #171d29, #111620);
+            border: 1px solid #293344;
+            padding: 28px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+        }
+
+        .business-section h2 {
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .business-section p {
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .business-name {
+            color: #38bdf8;
+            font-weight: 700;
+        }
+
+        .business-action {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .business-action:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        /* Business Workspace */
+
+        .workspace-title {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: block;
+            background: #141923;
+            border: 1px solid #293344;
+            padding: 27px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-5px);
+            background: #192231;
+        }
+
+        .card .icon {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid #1e2531;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 0 20px;
+            }
+
+            main {
+                margin-top: 40px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box input,
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">TRAVO</div>
+        <div class="profile">Welcome, {{ user_name }}</div>
+    </header>
+
+    <main>
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+            <h1 id="greeting">Welcome!</h1>
+            <p>Your journey begins with TRAVO. Discover where you want to go next.</p>
+        </section>
+
+
+        <!-- Destination Search -->
+
+        <section class="search-section">
+
+            <h2>Find Your Next Journey</h2>
+
+            <form class="search-box" action="#" method="get">
+
+                <input
+                    type="text"
+                    name="from"
+                    placeholder="From (Starting destination)"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="towards"
+                    placeholder="Towards (Your destination)"
+                    required
+                >
+
+                <button type="submit">Search Vehicles</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Business Account Conditions -->
+
+        {% if has_business %}
+
+            <!-- Existing Business -->
+
+            <section class="business-section">
+
+                <h2>Your Business</h2>
+
+                <p>
+                    Business Name:
+                    <span class="business-name">{{ business_name }}</span>
+                </p>
+
+                <p>
+                    Your business account is ready.
+                    You can now manage your vehicles on TRAVO.
+                </p>
+
+            </section>
+
+
+            <!-- Business Workspace -->
+
+            <h2 class="workspace-title">Business Workspace</h2>
+
+            <section class="cards">
+
+                <a href="/vehicles/add" class="card">
+
+                    <div class="icon">🚐</div>
+
+                    <h3>Add Vehicle</h3>
+
+                    <p>
+                        Add a new vehicle to your business
+                        and manage its registration details.
+                    </p>
+
+                </a>
+
+            </section>
+
+
+        {% else %}
+
+            <!-- No Business -->
+
+            <section class="business-section">
+
+                <h2>Own a Transport Business?</h2>
+
+                <p>
+                    Register your business on TRAVO and start adding
+                    your vehicles to reach more passengers.
+                </p>
+
+                <a href="/business/add" class="business-action">
+                    + Add Business
+                </a>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer>
+        © 2026 TRAVO. All Rights Reserved.
+    </footer>
+
+
+    <!-- Greeting Script -->
+
+    <script>
+
+        const hour = new Date().getHours();
+        let greeting;
+
+        if (hour >= 5 && hour < 12) {
+            greeting = "Good Morning";
+        } else if (hour >= 12 && hour < 17) {
+            greeting = "Good Afternoon";
+        } else if (hour >= 17 && hour < 21) {
+            greeting = "Good Evening";
+        } else {
+            greeting = "Good Night";
+        }
+
+        document.getElementById("greeting").textContent =
+            greeting + ", {{ user_name }}!";
+
+    </script>
+
+</body>
+</html>
