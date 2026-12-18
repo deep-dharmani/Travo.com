@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,status,Request,BackgroundTasks,HTTPException,Response
+from fastapi import APIRouter,Depends,status,Request,BackgroundTasks,HTTPException
 from source_folder.users import controller
 from sqlalchemy.orm import Session
 from source_folder.users import schemas
@@ -10,6 +10,7 @@ from fastapi import Form
 from pydantic import EmailStr
 import secrets
 import string
+from fastapi.responses import RedirectResponse
 from source_folder.utils import mail
 from pwdlib import PasswordHash
 
@@ -34,16 +35,19 @@ def final_signup(request:Request):
 def final_signup(request:Request,verified_password:str=Form(...),confirm_email:str=Form(...),db:Session=Depends(get_db)):
     body=schemas.final_signup_schema(verified_password=verified_password,confirm_email=confirm_email)
     result=controller.final_signup(body,db)
-    return templates.TemplateResponse(request=request,name="signin_and_signup_template.html"\
-,context={"result":result,"show_verification":True,"confirm_email":body.confirm_email})
+    response=RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
+    response.set_cookie(key="access_token",value=result["access"],httponly=True,secure=False,samesite="lax",max_age=3600)
+    return response
 
 @user_routes.get("/signin")
 def signin(request:Request):
     return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",context={"show_signin":True})
 @user_routes.post("/signin")
-def signin(request:Request,response:Response,account_name:str=Form(...),account_password:str=Form(...),db:Session=Depends(get_db)):
+def signin(request:Request,account_name:str=Form(...),account_password:str=Form(...),db:Session=Depends(get_db)):
     body=schemas.signinschema(account_name=account_name,account_password=account_password)
     result=controller.signin(body,db)
+    response=templates.TemplateResponse(request=request,name="signin_and_signup_template.html",\
+context={"show_password":True,"account_name": account_name,"result":result})
     response.set_cookie(
     key="access_token",
     value=result["access"],
@@ -52,8 +56,7 @@ def signin(request:Request,response:Response,account_name:str=Form(...),account_
     samesite="lax",
     max_age=3600
 )
-    return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",context={"show_password":True,"account_name": account_name,"result":result})
-
+    return response
 
 @user_routes.get("/signin/forgot_password")
 def forgot(request:Request):
@@ -70,7 +73,8 @@ def forgot(request:Request,bg_task:BackgroundTasks,account_name:str=Form(...),db
     db.add(otp)
     db.commit()
     bg_task.add_task(mail.code_send,[account.email],account.name,code)
-    return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",context={"show_verification_forgot": True,"account_name":account_name,"msg":f"Check verfication code on {account.email}"})
+    return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",\
+context={"show_verification_forgot": True,"account_name":account_name,"msg":f"Check verfication code on {account.email}"})
 
 @user_routes.get("/signin/forgot_password/verify")
 def verify(request:Request):
