@@ -19,7 +19,7 @@ def main_page(request:Request,db:Session=Depends(get_db),user:Verified_users=Dep
 def business(request:Request,user:Verified_users=Depends(authenticate)):
     return template.TemplateResponse(request=request,name="bussiness.HTML",context={"user_name":user.name})
 @main_route.post("/business/add")
-def business(request:Request,bussiness_name:str=Form(...),bussiness_profile:UploadFile=File(...),db:Session=Depends(get_db),user:Verified_users=Depends(authenticate)):
+def business(request:Request,bussiness_name:str=Form(...),bussiness_profile:UploadFile|None=File(None),db:Session=Depends(get_db),user:Verified_users=Depends(authenticate)):
     body=schemas.businessschema(bussiness_name=bussiness_name)
     controller.add_bussiness(body,db,user,bussiness_profile)
     return RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
