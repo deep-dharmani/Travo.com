@@ -13,7 +13,8 @@ import string
 from fastapi.responses import RedirectResponse
 from source_folder.utils import mail
 from pwdlib import PasswordHash
-
+from datetime import datetime,timedelta,timezone
+REMEMBER_LOGIN_SECONDS = 60 * 60 * 24 * 365 * 10
 user_routes=APIRouter(prefix="/user")
 templates = Jinja2Templates(directory="template")
 @user_routes.get("/signup")
@@ -36,7 +37,7 @@ def final_signup(request:Request,verified_password:str=Form(...),confirm_email:s
     body=schemas.final_signup_schema(verified_password=verified_password,confirm_email=confirm_email)
     result=controller.final_signup(body,db)
     response=RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
-    response.set_cookie(key="access_token",value=result["access"],httponly=True,secure=False,samesite="lax",max_age=3600)
+    response.set_cookie(key="access_token",value=result["access"],httponly=True,secure=False,samesite="lax",max_age=REMEMBER_LOGIN_SECONDS)
     return response
 
 @user_routes.get("/signin")
@@ -46,15 +47,14 @@ def signin(request:Request):
 def signin(request:Request,account_name:str=Form(...),account_password:str=Form(...),db:Session=Depends(get_db)):
     body=schemas.signinschema(account_name=account_name,account_password=account_password)
     result=controller.signin(body,db)
-    response=templates.TemplateResponse(request=request,name="signin_and_signup_template.html",\
-context={"show_password":True,"account_name": account_name,"result":result})
+    response=RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
     response.set_cookie(
     key="access_token",
     value=result["access"],
     httponly=True,
     secure=False,
     samesite="lax",
-    max_age=3600
+    max_age=REMEMBER_LOGIN_SECONDS
 )
     return response
 
@@ -69,7 +69,7 @@ def forgot(request:Request,bg_task:BackgroundTasks,account_name:str=Form(...),db
         raise HTTPException(400,"your entered name does'nt exisist")
     code_hash=PasswordHash.recommended()
     hash_otp=code_hash.hash(code)
-    otp=OTPmodel(email=account.email,otp_hash=hash_otp)
+    otp=OTPmodel(email=account.email,otp_hash=hash_otp,expires_at=datetime.now(timezone.utc) + timedelta(minutes=10))
     db.add(otp)
     db.commit()
     bg_task.add_task(mail.code_send,[account.email],account.name,code)
@@ -83,10 +83,9 @@ def verify(request:Request):
 def verify(request:Request,account_name:str=Form(...),verified_password:str=Form(...),db:Session=Depends(get_db)):
     body=schemas.forgotschema(confirm_name=account_name,verified_password=verified_password)
     result=controller.forgot(body,db)
-    return templates.TemplateResponse(request=request,name="signin_and_signup_template.html"\
-,context={"show_verification_forgot": True,"account_name": account_name,"result":result})
-
-
+    response=RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
+    response.set_cookie(key="access_token",value=result["access"],httponly=True,secure=False,samesite="lax",max_age=REMEMBER_LOGIN_SECONDS)
+    return response
 @user_routes.get("/signin/options")
 def signinoptions(request:Request,account_name:str):
     return templates.TemplateResponse(request=request,name="signin_and_signup_template.html",\
