@@ -5,7 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TRAVO | Dashboard</title>
+<script>
+    const backgrounds = [
+        "/static/images/road1.jpg",
+        "/static/images/road2.jpg",
+        "/static/images/road3.jpg",
+        "/static/images/road4.jpg",
+        "/static/images/road5.jpg"
+    ];
 
+    const randomImage = backgrounds[
+        Math.floor(Math.random() * backgrounds.length)
+    ]
+        document.body.style.backgroundImage = `
+            linear-gradient(
+                rgba(5, 10, 20, 0.78),
+                rgba(5, 10, 20, 0.88)
+            ),
+            url("${randomImage}")
+        `;
+</script>
     <style>
         * {
             margin: 0;
@@ -13,15 +32,15 @@
             box-sizing: border-box;
             font-family: "Segoe UI", Arial, sans-serif;
         }
-
         body {
             min-height: 100vh;
-            background:
+        
+            background-image:
                 linear-gradient(
-                    rgba(5, 10, 20, 0.78),
+                    rgba(20, 5, 5, 0),
                     rgba(5, 10, 20, 0.88)
                 ),
-                url("/static/images/travo-road.jpg");
+                url("/static/images/road1.jpg");
         
             background-size: cover;
             background-position: center;
@@ -29,8 +48,9 @@
             background-repeat: no-repeat;
         
             color: #f8fafc;
+            transition: background-image 0.5s ease-in-out;
         }
-
+        
         header {
             height: 85px;
             padding: 0 8%;
@@ -306,69 +326,62 @@
         <!-- Business Account Conditions -->
 
         {% if has_business %}
-
-            <!-- Existing Business -->
-
             <section class="business-section">
-
+            
                 <h2>Your Business</h2>
-
+            
+                <img
+                    src="{{ business_profile }}"
+                    alt="Business Profile"
+                    width="120"
+                    height="120"
+                    style="object-fit: cover; border-radius: 15px;"
+                >
+            
                 <p>
                     Business Name:
                     <span class="business-name">{{ business_name }}</span>
                 </p>
-
-                <p>
-                    Your business account is ready.
-                    You can now manage your vehicles on TRAVO.
-                </p>
-
+            
+                <h3>Edit Business Name</h3>
+            
+                <form action="/bussiness/edit/name" method="POST">
+                    <input
+                        type="text"
+                        name="new_name"
+                        placeholder="Enter new business name"
+                        required
+                    >
+                    <button type="submit">Update Name</button>
+                </form>
+            
+                <h3>Update Business Profile</h3>
+            
+                <form
+                    action="/bussiness/edit/profile"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+                    <input
+                        type="file"
+                        name="new_profile"
+                        accept="image/*"
+                        required
+                    >
+                    <button type="submit">Update Profile</button>
+                </form>
+            
             </section>
-
-
-            <!-- Business Workspace -->
-
-            <h2 class="workspace-title">Business Workspace</h2>
-
-            <section class="cards">
-
-                <a href="/vehicles/add" class="card">
-
-                    <div class="icon">🚐</div>
-
-                    <h3>Add Vehicle</h3>
-
-                    <p>
-                        Add a new vehicle to your business
-                        and manage its registration details.
-                    </p>
-
-                </a>
-
-            </section>
-
-
         {% else %}
-
-            <!-- No Business -->
-
             <section class="business-section">
-
                 <h2>Own a Transport Business?</h2>
-
-                <p>
-                    Register your business on TRAVO and start adding
-                    your vehicles to reach more passengers.
-                </p>
-
+                <p>Create your business profile on TRAVO.</p>
+            
                 <a href="/business/add" class="business-action">
-                    + Add Business
+                    Add Business
                 </a>
-
             </section>
-
         {% endif %}
-
     </main>
 
 
