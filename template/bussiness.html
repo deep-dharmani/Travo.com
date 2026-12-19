@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Add Business</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+        
+            background-image:
+                linear-gradient(
+                    rgba(20, 5, 5, 0),
+                    rgba(5, 10, 20, 0.88)
+                ),
+                url("/static/images/road4.jpg");
+        
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        
+            color: #f8fafc;
+            transition: background-image 0.5s ease-in-out;
+        }
+        .container {
+            width: 90%;
+            max-width: 480px;
+            padding: 35px;
+            background: #111a2b;
+            border: 1px solid #26344a;
+            border-radius: 18px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #9ba9bd;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid #34445d;
+            background: #080d18;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #2878e5;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1764c9;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #9ba9bd;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Create Your Business</h1>
+        <p>Register your transport business on TRAVO.</p>
+
+        <form action="/business/add" method="POST"
+              enctype="multipart/form-data">
+
+            <label>Business Name</label>
+            <input type="text"
+                   name="bussiness_name"
+                   placeholder="Enter business name"
+                   required>
+
+            <label>Business Profile</label>
+            <input type="file"
+                   name="bussiness_profile"
+                   accept="image/*"
+                   required>
+
+            <button type="submit">Create Business</button>
+        </form>
+
+        <a href="/main" class="back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
