@@ -155,46 +155,208 @@
 
         /* Business Section */
 
+
+/* BUSINESS PROFILE */
+
         .business-section {
-            background: linear-gradient(135deg, #171d29, #111620);
-            border: 1px solid #293344;
-            padding: 28px;
-            border-radius: 15px;
+            background: linear-gradient(
+                145deg,
+                rgba(45, 22, 22, 0),
+                rgba(13, 19, 31, 0.97)
+            );
+        
+            border: 1px solid #303e53;
+            padding: 30px;
+            border-radius: 18px;
             margin-bottom: 35px;
+        
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
         }
-
-        .business-section h2 {
-            font-size: 21px;
-            margin-bottom: 13px;
+        
+        .business-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
         }
-
-        .business-section p {
-            color: #94a3b8;
-            line-height: 1.7;
-            font-size: 14px;
+        
+        .business-header h2 {
+            font-size: 22px;
+            letter-spacing: -0.4px;
         }
-
-        .business-name {
-            color: #38bdf8;
-            font-weight: 700;
-        }
-
-        .business-action {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 20px;
-            background: #0284c7;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 14px;
+        
+        .business-status {
+            padding: 7px 12px;
+            background: rgba(34, 197, 94, 0.10);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 20px;
+            color: #4ade80;
+            font-size: 11px;
             font-weight: 600;
+        }
+        
+        .business-identity {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 22px;
+        
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid #303e53;
+            border-radius: 14px;
+        
+            margin-bottom: 25px;
+        }
+        
+        .business-image-wrapper {
+            width: 105px;
+            height: 105px;
+            flex-shrink: 0;
+        }
+        
+        .business-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            background: #1e293b;
+        }
+        
+        .business-info {
+            min-width: 0;
+        }
+        
+        .business-info .small-heading {
+            font-size: 12px;
+            color: #8493a8;
+            margin-bottom: 8px;
+        }
+        
+        .business-info h3 {
+            font-size: 21px;
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+        
+        .business-info p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+        
+        .business-edit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+        
+        .edit-box {
+            padding: 20px;
+        
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid #303e53;
+            border-radius: 13px;
+        }
+        
+        .edit-box h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+        
+        .edit-box p {
+            font-size: 12px;
+            color: #8493a8;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        
+        .business-input {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+        
+            background: #080f1d;
+            border: 1px solid #35445b;
+            border-radius: 8px;
+        
+            color: white;
+            outline: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        
+        .business-input:focus {
+            border-color: #38bdf8;
+        }
+        
+        .business-btn {
+            width: 100%;
+            padding: 12px;
+        
+            background: #087fc0;
+            border: none;
+            border-radius: 8px;
+        
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        
+        .business-btn:hover {
+            background: #0284c7;
+            transform: translateY(-2px);
+        }
+        
+        .upload-label {
+            display: block;
+            padding: 12px;
+        
+            background: #111c2d;
+            border: 1px dashed #3b82f6;
+            border-radius: 8px;
+        
+            color: #93c5fd;
+            text-align: center;
+            font-size: 12px;
+        
+            cursor: pointer;
+            margin-bottom: 12px;
             transition: 0.2s;
         }
-
-        .business-action:hover {
-            background: #0369a1;
-            transform: translateY(-2px);
+        
+        .upload-label:hover {
+            background: #1e293b;
+        }
+        
+        .profile-file {
+            display: none;
+        }
+        
+        @media (max-width: 700px) {
+            .business-edit-grid {
+                grid-template-columns: 1fr;
+            }
+        
+            .business-section {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 430px) {
+            .business-identity {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        
+            .business-header {
+                align-items: flex-start;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
         }
 
         /* Business Workspace */
@@ -325,63 +487,157 @@
 
         <!-- Business Account Conditions -->
 
-        {% if has_business %}
-            <section class="business-section">
-            
-                <h2>Your Business</h2>
-            
-                <img
-                    src="{{ business_profile }}"
-                    alt="Business Profile"
-                    width="120"
-                    height="120"
-                    style="object-fit: cover; border-radius: 15px;"
+
+{% if has_business %}
+
+<section class="business-section">
+
+    <div class="business-header">
+        <h2>Your Business</h2>
+
+        <span class="business-status">
+            ● Registered
+        </span>
+    </div>
+
+    <!-- Business Identity -->
+
+    <div class="business-identity">
+
+        <div class="business-image-wrapper">
+
+            <img
+                src="{{ business_profile }}"
+                alt="Business Profile"
+                class="business-image"
+                id="businessPreview"
+            >
+
+        </div>
+
+        <div class="business-info">
+
+            <div class="small-heading">
+                TRANSPORT BUSINESS
+            </div>
+
+            <h3>{{ business_name }}</h3>
+
+            <p>Your business is registered on TRAVO.</p>
+
+        </div>
+
+    </div>
+
+    <!-- Edit Options -->
+
+    <div class="business-edit-grid">
+
+        <!-- Edit Business Name -->
+
+        <div class="edit-box">
+
+            <h3>Edit Business Name</h3>
+
+            <p>
+                Update the name displayed on your
+                transport business profile.
+            </p>
+
+            <form
+                action="/bussiness/edit/name"
+                method="POST"
+            >
+
+                <input
+                    type="text"
+                    name="new_name"
+                    class="business-input"
+                    placeholder="Enter new business name"
+                    required
                 >
-            
-                <p>
-                    Business Name:
-                    <span class="business-name">{{ business_name }}</span>
-                </p>
-            
-                <h3>Edit Business Name</h3>
-            
-                <form action="/bussiness/edit/name" method="POST">
-                    <input
-                        type="text"
-                        name="new_name"
-                        placeholder="Enter new business name"
-                        required
-                    >
-                    <button type="submit">Update Name</button>
-                </form>
-            
-                <h3>Update Business Profile</h3>
-            
-                <form
-                    action="/bussiness/edit/profile"
-                    method="POST"
-                    enctype="multipart/form-data"
+
+                <button
+                    type="submit"
+                    class="business-btn"
                 >
-                    <input
-                        type="file"
-                        name="new_profile"
-                        accept="image/*"
-                        required
-                    >
-                    <button type="submit">Update Profile</button>
-                </form>
-            
-            </section>
-        {% else %}
-            <section class="business-section">
-                <h2>Own a Transport Business?</h2>
-                <p>Create your business profile on TRAVO.</p>
-            
-                <a href="/business/add" class="business-action">
-                    Add Business
-                </a>
-            </section>
-        {% endif %}
+                    Update Business Name →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Update Business Profile -->
+
+        <div class="edit-box">
+
+            <h3>Business Profile Picture</h3>
+
+            <p>
+                Change your business logo or
+                profile picture.
+            </p>
+
+            <form
+                action="/bussiness/edit/profile"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <label
+                    for="newProfile"
+                    class="upload-label"
+                >
+                    📷 &nbsp; Choose New Profile Picture
+                </label>
+
+                <input
+                    type="file"
+                    id="newProfile"
+                    class="profile-file"
+                    name="new_profile"
+                    accept="image/png,image/jpeg,image/webp"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="business-btn"
+                >
+                    Update Profile →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="business-section">
+
+    <div class="business-header">
+        <h2>Grow Your Transport Business</h2>
+    </div>
+
+    <p>
+        Register your transport business on TRAVO
+        and start managing your vehicles.
+    </p>
+
+    <a href="/business/add" class="business-action">
+        + Add Your Business
+    </a>
+
+</section>
+
+{% endif %}
+
     </main>
 
 
