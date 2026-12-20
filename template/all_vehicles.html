@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Your Vehicles</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            color: white;
+            padding: 40px 7%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            color: #d6a75c;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .add-btn {
+            background: #d6a75c;
+            color: #111;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .vehicle-card {
+            background: #1b1b1b;
+            border: 1px solid #303030;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            border-color: #d6a75c;
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #292929;
+        }
+
+        .vehicle-info {
+            padding: 20px;
+        }
+
+        .vehicle-info h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .vehicle-info p {
+            color: #aaa;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        /* Availability styling */
+        .availability-form {
+            padding: 0 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .availability-form label {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .availability-form select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            background: #252525;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .availability-form select.available {
+            color: #55d69e;
+            border: 1px solid #55d69e;
+        }
+
+        .availability-form select.unavailable {
+            color: #e58b8b;
+            border: 1px solid #e58b8b;
+        }
+
+        .availability-form select option {
+            background: #252525;
+            color: white;
+        }
+
+        .empty {
+            background: #1b1b1b;
+            border: 1px dashed #444;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 14px;
+            color: #aaa;
+        }
+
+        .empty h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                align-items: flex-start;
+                gap: 20px;
+                flex-direction: column;
+            }
+
+            body {
+                padding: 25px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TRAVO.</div>
+
+    <a href="/add_vehicle" class="add-btn">
+        + Add Vehicle
+    </a>
+</header>
+
+<main>
+
+    <h1>Your Vehicles</h1>
+    <p class="subtitle">
+        Manage all vehicles registered under your transport business.
+    </p>
+
+    {% if vehicles %}
+
+    <div class="vehicle-grid">
+
+        {% for vehicle in vehicles %}
+
+        <div class="vehicle-card">
+
+            <img
+                src="{{ vehicle.vehicle_pic }}"
+                class="vehicle-image"
+                alt="{{ vehicle.vehicle_name }}"
+                onerror="this.src='/static/images/default_business.svg'"
+            >
+
+            <div class="vehicle-info">
+
+                <h2>{{ vehicle.vehicle_name }}</h2>
+
+                <p>
+                    <strong>Plate Number:</strong>
+                    {{ vehicle.plate_no }}
+                </p>
+
+                <p>
+                    <strong>Transport Type:</strong>
+                    {{ vehicle.Transport_type }}
+                </p>
+
+            </div>
+
+            <!-- Vehicle Availability -->
+
+            <form action="/edit_availability"
+                  method="POST"
+                  class="availability-form">
+
+                <input type="hidden"
+                       name="vehical_plate_no"
+                       value="{{ vehicle.plate_no }}">
+
+                <label>Vehicle Availability</label>
+
+                <select name="new_availability"
+                        onchange="this.form.submit()"
+                        class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}">
+
+                    <option value="false"
+                        {% if not vehicle.Available %}selected{% endif %}>
+                        Unavailable
+                    </option>
+
+                    <option value="true"
+                        {% if vehicle.Available %}selected{% endif %}>
+                        Available
+                    </option>
+
+                </select>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h2>No Vehicles Added Yet</h2>
+        <p>Start by registering your first transport vehicle.</p>
+        <br>
+        <a href="/add_vehicle" class="add-btn">
+            Add Your First Vehicle
+        </a>
+    </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

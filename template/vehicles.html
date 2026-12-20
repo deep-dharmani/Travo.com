@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Add Vehicle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101010;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #1b1b1b;
+            border: 1px solid #303030;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .logo {
+            color: #d6a75c;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            background: #262626;
+            border: 1px solid #393939;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #d6a75c;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #d6a75c;
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #edbd75;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #d6a75c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">TRAVO.</div>
+
+    <h1>Add Your Vehicle</h1>
+    <p class="subtitle">
+        Register a new vehicle under your transport business.
+    </p>
+
+    <form action="/add_vehicle" method="POST" enctype="multipart/form-data">
+
+        <label>Vehicle Name</label>
+        <input
+            type="text"
+            name="vehicle_name"
+            placeholder="e.g. Toyota Coaster"
+            required
+        >
+
+        <label>Vehicle Plate Number</label>
+        <input
+            type="text"
+            name="plate_no"
+            placeholder="Enter vehicle registration number"
+            required
+        >
+
+        <label>Transport Type</label>
+        <select name="Transport_type" required>
+            <option value="" disabled selected>Select transport type</option>
+            <option value="Public">Public</option>
+            <option value="private Travellers">private Travellers</option>
+        </select>
+        <label>Driver Number</label>
+        <input
+            type="number"
+            name="Phone_number"
+            placeholder="Enter Driver Number"
+            required
+        <label>Vehicle Picture</label>
+        <input
+            type="file"
+            name="vehicle_pic"
+            accept="image/png,image/jpeg,image/webp"
+            required
+        >
+
+        <button type="submit">Add Vehicle</button>
+
+    </form>
+
+    <a href="/all_vehicles" class="back">← Back to All Vehicles</a>
+
+</div>
+
+</body>
+</html>

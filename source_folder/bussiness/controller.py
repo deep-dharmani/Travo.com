@@ -4,7 +4,11 @@ from source_folder.users.model import usermodel,Verified_users
 from fastapi import UploadFile,HTTPException
 from pathlib import Path
 import shutil
+import uuid
 def add_bussiness(body:schemas.businessschema,db:Session,user:usermodel,bussiness_profile:UploadFile|None=None):
+    allready_bussiness=db.query(model.businessesmodel).filter(model.businessesmodel.owner_id==user.id).first()
+    if allready_bussiness:
+        raise HTTPException(400,"Someone allready created a bussiness using this profile")
     is_bussiness_name_exisist=db.query(model.businessesmodel).filter(model.businessesmodel.bussiness_name==body.bussiness_name).first()
     if is_bussiness_name_exisist:
         raise HTTPException(400,"Please add another name this name allready exisist")
@@ -45,13 +49,30 @@ def edit_bussiness_name(new_name:str,db:Session,user:usermodel):
     db.refresh(user_info)
     return {"result":" user changed successfully"}
 
-def edit_bussiness_profile(new_profile:UploadFile,db:Session,user:usermodel):
-    bussiness:model.businessesmodel=db.query(model.businessesmodel).filter(model.businessesmodel.owner_id==user.id).first()
-    bussiness.bussiness_profile=new_profile
+
+def edit_bussiness_profile(new_profile: UploadFile,db: Session,user: usermodel):
+    bussiness = (db.query(model.businessesmodel).filter( model.businessesmodel.owner_id == user.id
+        ).first())
+    if not bussiness:
+       raise HTTPException(404, "Business not found.")
+    if not new_profile or not new_profile.filename:
+        raise HTTPException(400, "Please select an image.")
+    extension = Path(new_profile.filename).suffix.lower()
+    if extension not in [".jpg", ".jpeg", ".png", ".webp"]:
+        raise HTTPException(400, "Invalid image format.")
     upload_folder = Path("uploads/logo")
     upload_folder.mkdir(parents=True, exist_ok=True)
-    file_path = upload_folder / f"{bussiness.bussiness_name}_bussiness_logo.jpg"
-    with file_path.open("wb") as buffer:
-        shutil.copyfileobj(new_profile.file, buffer)
-    db.commit()
-    db.refresh(bussiness)
+    file_path = upload_folder / f"{uuid.uuid4().hex}{extension}"
+    try:
+        with file_path.open("wb") as buffer:
+            shutil.copyfileobj(new_profile.file, buffer)
+        bussiness.bussiness_profile = f"/uploads/logo/{file_path.name}"
+        db.commit()
+        db.refresh(bussiness)
+    except Exception:
+        db.rollback()
+        file_path.unlink(missing_ok=True)
+        raise
+    finally:
+        new_profile.file.close()
+    return {"result": "Business profile updated successfully"}

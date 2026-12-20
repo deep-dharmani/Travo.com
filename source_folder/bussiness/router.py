@@ -11,9 +11,12 @@ template=Jinja2Templates(directory="template")
 @main_route.get("/main")
 def main_page(request:Request,db:Session=Depends(get_db),user:Verified_users=Depends(authenticate)):
     if user.bussiness==None:
-        return template.TemplateResponse(request=request,name="main_page.HTML",context = {"user_name": user.name,"has_business": False,"business_name": None,"bussiness_profile":None})
+        return template.TemplateResponse(request=request,name="main_page.HTML",context = {"user_name": \
+user.name,"has_business": False,"business_name": None,"bussiness_profile":None})
     bussiness_info=db.query(model.businessesmodel).filter(model.businessesmodel.owner_id==user.id).first()
-    return template.TemplateResponse(request=request,name="main_page.HTML",context = {"user_name": user.name,"has_business": True,"business_name": user.bussiness,"business_profile": "/" + bussiness_info.bussiness_profile.replace("\\", "/")})
+    business_profile = bussiness_info.bussiness_profile.replace("\\", "/")
+    return template.TemplateResponse(request=request,name="main_page.HTML",context = {"user_name": user.name,\
+"has_business": True,"business_name":bussiness_info.bussiness_name,"business_profile":business_profile})
     
 @main_route.get("/business/add")
 def business(request:Request,user:Verified_users=Depends(authenticate)):
@@ -29,12 +32,12 @@ def edit_bussiness_name(request:Request):
     return template.TemplateResponse(request=request,name="main_page.HTML",context={})
 @main_route.post("/bussiness/edit/name")
 def edit_bussiness_name(request:Request,new_name:str=Form(...),db:Session=Depends(get_db),user:Verified_users=Depends(authenticate)):
-    result=controller.edit_bussiness_name(new_name,db,user)
-    return template.TemplateResponse(request=request,name="main_page.HTML",context={"result":result})
+    controller.edit_bussiness_name(new_name,db,user)
+    return RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
 @main_route.get("/bussiness/edit/profile")
 def edit_bussiness_profile(request:Request):
     return template.TemplateResponse(request=request)
 @main_route.post("/bussiness/edit/profile")
 def edit_bussiness_profile(request:Request,new_profile:UploadFile=File(...),db:Session=Depends(get_db),user:Verified_users=Depends(authenticate)):
-    result=controller.edit_bussiness_profile(new_profile,db,user)
-    return template.TemplateResponse(request=request,name="main_page.HTML",context={"result":result})
+    controller.edit_bussiness_profile(new_profile,db,user)
+    return RedirectResponse(url="/main",status_code=status.HTTP_303_SEE_OTHER)
