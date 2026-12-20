@@ -211,10 +211,8 @@
             </div>
 
             <!-- Vehicle Availability -->
-
-            <form action="/edit_availability"
-                  method="POST"
-                  class="availability-form">
+            <form class="availability-form"
+                  onsubmit="return false;">
 
                 <input type="hidden"
                        name="vehical_plate_no"
@@ -223,21 +221,18 @@
                 <label>Vehicle Availability</label>
 
                 <select name="new_availability"
-                        onchange="this.form.submit()"
+                        onchange="updateAvailability(this, '{{ vehicle.plate_no }}')"
                         class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}">
 
-                    <option value="false"
-                        {% if not vehicle.Available %}selected{% endif %}>
+                    <option value="false" {% if not vehicle.Available %}selected{% endif %}>
                         Unavailable
                     </option>
-
-                    <option value="true"
-                        {% if vehicle.Available %}selected{% endif %}>
+                
+                    <option value="true" {% if vehicle.Available %}selected{% endif %}>
                         Available
                     </option>
-
+                
                 </select>
-
             </form>
 
         </div>
@@ -260,6 +255,30 @@
     {% endif %}
 
 </main>
+<script>
+async function updateAvailability(select, plateNo) {
+    const formData = new FormData();
 
+    formData.append("vehical_plate_no", plateNo);
+    formData.append("new_availability", select.value);
+
+    try {
+        const response = await fetch("/edit_availability", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error("Update failed");
+        }
+
+        select.classList.toggle("available", select.value === "true");
+        select.classList.toggle("unavailable", select.value === "false");
+
+    } catch (error) {
+        alert("Could not update availability.");
+    }
+}
+</script>
 </body>
 </html>
