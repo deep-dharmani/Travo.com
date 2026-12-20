@@ -4,7 +4,7 @@ class vehicleschema(BaseModel):
     vehicle_name:str
     plate_no:str
     Transport_type:str
-    Phone_number:int
+    Phone_number:str
 
 class edit_availability_schema(BaseModel):
     new_availability:bool
