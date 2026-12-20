@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from fastapi import Request,Depends,Form,File,UploadFile,status,APIRouter,HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse,Response
 from source_folder.utils.db import get_db
 from source_folder.users  import model,controller
 from source_folder.vehicle.schemas import vehicleschema,edit_availability_schema
@@ -15,7 +15,7 @@ def add_vehicle_(request:Request,user:model.Verified_users=Depends(controller.au
     return template.TemplateResponse(request=request,name="vehicles.html",context={"user_id":user.id})
 @vehicle_route.post("/add_vehicle")
 def add_vehicle_(request:Request,vehicle_name:str=Form(...),plate_no:str=Form(...),
-vehicle_pic:UploadFile=File(...),Transport_type:str=Form(...),Phone_number:int=Form(...),db:Session=Depends(get_db)
+vehicle_pic:UploadFile=File(...),Transport_type:str=Form(...),Phone_number:str=Form(...),db:Session=Depends(get_db)
 ,user:model.Verified_users=Depends(controller.authenticate)):
     body=vehicleschema(vehicle_name=vehicle_name,plate_no=plate_no,Transport_type=Transport_type,Phone_number=Phone_number)
     add_vehicle(body,vehicle_pic,db,user)
@@ -36,5 +36,4 @@ def edit_availability(request:Request,db:Session=Depends(get_db),new_availabilit
         raise HTTPException(400,"vehicle unavailable")
     vehicle.Available=new_availability
     db.commit()
-    db.refresh(vehicle)
-    return RedirectResponse(url="/all_vehicles",status_code=status.HTTP_303_SEE_OTHER)
+    return Response(status_code=204)
