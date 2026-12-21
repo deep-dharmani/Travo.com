@@ -195,7 +195,9 @@
             >
 
             <div class="vehicle-info">
-
+                <a href="/all_routes?vehicle_id={{ vehicle.id }}" class="preview-vehicles">
+                    Preview Routes →
+                </a>
                 <h2>{{ vehicle.vehicle_name }}</h2>
 
                 <p>
@@ -219,16 +221,17 @@
                        value="{{ vehicle.plate_no }}">
 
                 <label>Vehicle Availability</label>
-
                 <select name="new_availability"
                         onchange="updateAvailability(this, '{{ vehicle.plate_no }}')"
                         class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}">
 
-                    <option value="false" {% if not vehicle.Available %}selected{% endif %}>
+                    <option value="False"
+                        {% if vehicle.Available == False %}selected{% endif %}>
                         Unavailable
                     </option>
                 
-                    <option value="true" {% if vehicle.Available %}selected{% endif %}>
+                    <option value="True"
+                        {% if vehicle.Available == True %}selected{% endif %}>
                         Available
                     </option>
                 

@@ -18,6 +18,10 @@ def add_vehicle_(request:Request,vehicle_name:str=Form(...),plate_no:str=Form(..
 vehicle_pic:UploadFile=File(...),Transport_type:str=Form(...),Phone_number:str=Form(...),db:Session=Depends(get_db)
 ,user:model.Verified_users=Depends(controller.authenticate)):
     body=vehicleschema(vehicle_name=vehicle_name,plate_no=plate_no,Transport_type=Transport_type,Phone_number=Phone_number)
+    all_vehicles:vehicles=db.query(vehicles).filter(vehicles.plate_no==body.plate_no).first()
+    if all_vehicles:
+        bussiness_name=db.query(businessesmodel).filter(businessesmodel.id==all_vehicles.bussiness_id).first()
+        raise HTTPException(400,f"We allready have vehicle with no: {body.plate_no} for {bussiness_name.bussiness_name} for more information contact us")
     add_vehicle(body,vehicle_pic,db,user)
     return RedirectResponse(url="/all_vehicles",status_code=status.HTTP_303_SEE_OTHER)
 @vehicle_route.get("/all_vehicles")

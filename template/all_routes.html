@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Vehicle Routes</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        h2 {
+            color: #d6ad60;
+        }
+
+        .route-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 10px;
+        }
+
+        .route-card h3 {
+            color: #d6ad60;
+        }
+
+        .route-card p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            background: #d6ad60;
+            color: #171717;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .map-link {
+            color: #8ed9ae;
+            text-decoration: none;
+        }
+
+        .empty {
+            padding: 25px;
+            background: #1c1c1c;
+            border-radius: 10px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Vehicle Routes</h2>
+
+    <a href="/add_route?vehicle_id={{ vehicle_id }}" class="add-btn">
+        + Add New Route
+    </a>
+
+    {% if routes %}
+
+        {% for route in routes %}
+
+            <div class="route-card">
+
+                <h3>{{ route.From }} → {{ route.Towards }}</h3>
+
+                <p>
+                    <strong>Starting Pickup:</strong> {{ route.From }}
+                    <br>
+
+                    <a class="map-link"
+                       target="_blank"
+                       href="https://www.google.com/maps?q={{ route.from_latitude }},{{ route.from_longitude }}">
+                        View Starting Location on Google Maps
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Destination Drop-off:</strong> {{ route.Towards }}
+                    <br>
+
+                    <a class="map-link"
+                       target="_blank"
+                       href="https://www.google.com/maps?q={{ route.toward_latitude }},{{ route.toward_longitude }}">
+                        View Destination on Google Maps
+                    </a>
+                </p>
+                    <a href="/all_vehicles" class="preview-vehicles">
+                        click to see all Vehicles
+                    </a>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            No routes have been added for this vehicle yet.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

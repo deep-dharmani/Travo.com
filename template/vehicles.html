@@ -1,9 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TRAVO | Add Vehicle</title>
+
+    <!-- International Phone Input CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.5/build/css/intlTelInput.css">
 
     <style>
         * {
@@ -76,6 +81,46 @@
             cursor: pointer;
         }
 
+        /* Phone input styling */
+        .iti {
+            width: 100%;
+        }
+
+        .iti input {
+            width: 100%;
+            padding-top: 13px;
+            padding-bottom: 13px;
+            background: #262626;
+            border: 1px solid #393939;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .iti__dropdown-content {
+            background: #262626;
+            color: white;
+        }
+
+        .iti__search-input {
+            background: #1b1b1b;
+            color: white;
+        }
+
+        .iti__country {
+            color: white;
+        }
+
+        .iti__country:hover {
+            background: #393939;
+        }
+
+        .phone-error {
+            display: none;
+            color: #ff7777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
         button {
             width: 100%;
             padding: 14px;
@@ -115,11 +160,15 @@
     <div class="logo">TRAVO.</div>
 
     <h1>Add Your Vehicle</h1>
+
     <p class="subtitle">
         Register a new vehicle under your transport business.
     </p>
 
-    <form action="/add_vehicle" method="POST" enctype="multipart/form-data">
+    <form id="vehicleForm"
+          action="/add_vehicle"
+          method="POST"
+          enctype="multipart/form-data">
 
         <label>Vehicle Name</label>
         <input
@@ -143,12 +192,28 @@
             <option value="Public">Public</option>
             <option value="private Travellers">private Travellers</option>
         </select>
-        <label>Driver Number</label>
+
+        <label>Driver Phone Number</label>
+
+        <!-- Visible phone input -->
         <input
-            type="number"
-            name="Phone_number"
-            placeholder="Enter Driver Number"
+            type="tel"
+            id="phone"
+            placeholder="Enter phone number"
             required
+        >
+
+        <!-- Backend receives the complete international number -->
+        <input
+            type="hidden"
+            name="Phone_number"
+            id="fullPhoneNumber"
+        >
+
+        <p class="phone-error" id="phoneError">
+            Please enter a valid phone number for the selected country.
+        </p>
+
         <label>Vehicle Picture</label>
         <input
             type="file"
@@ -161,9 +226,53 @@
 
     </form>
 
-    <a href="/all_vehicles" class="back">← Back to All Vehicles</a>
+    <a href="/all_vehicles" class="back">
+        ← Back to All Vehicles
+    </a>
 
 </div>
+
+<!-- International Phone Input JS -->
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.5/build/js/intlTelInput.min.js"></script>
+
+<script>
+    const phoneInput = document.querySelector("#phone");
+    const phoneError = document.querySelector("#phoneError");
+    const form = document.querySelector("#vehicleForm");
+    const hiddenPhone = document.querySelector("#fullPhoneNumber");
+
+    const iti = window.intlTelInput(phoneInput, {
+        initialCountry: "pk",
+        separateDialCode: true,
+        countrySearch: true,
+        loadUtils: () => import(
+            "https://cdn.jsdelivr.net/npm/intl-tel-input@25.12.5/build/js/utils.js"
+        )
+    });
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        await iti.promise;
+
+        if (!iti.isValidNumber()) {
+            phoneError.style.display = "block";
+            return;
+        }
+
+        phoneError.style.display = "none";
+
+        // Save the complete international number
+        hiddenPhone.value = iti.getNumber();
+
+        form.submit();
+    });
+
+    phoneInput.addEventListener("input", function() {
+        phoneError.style.display = "none";
+    });
+</script>
 
 </body>
 </html>

@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVO | Add Route</title>
+
+    {% if transport_type != "private Travellers" %}
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    {% endif %}
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .route-container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #d6ad60;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #252525;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d6ad60;
+        }
+
+        .location-section {
+            margin-top: 28px;
+            padding: 20px;
+            background: #242424;
+            border-radius: 10px;
+        }
+
+        .location-section h3 {
+            color: #d6ad60;
+            margin-top: 0;
+        }
+
+        .select-location {
+            padding: 11px 15px;
+            margin: 8px 5px 15px 0;
+            border: 1px solid #d6ad60;
+            border-radius: 7px;
+            background: transparent;
+            color: #d6ad60;
+            cursor: pointer;
+        }
+
+        .select-location.active {
+            background: #d6ad60;
+            color: #171717;
+        }
+
+        #map {
+            width: 100%;
+            height: 420px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background: #333;
+            z-index: 1;
+        }
+
+        #map-message {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #d6ad60;
+            color: #171717;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #e7c17b;
+        }
+
+        .coordinates {
+            margin-top: 10px;
+            color: #8ed9ae;
+            font-size: 13px;
+        }
+
+        .leaflet-control-attribution {
+            font-size: 10px !important;
+        }
+
+        .service-note {
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .route-container {
+                padding: 18px;
+                margin: 10px auto;
+            }
+
+            #map {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="route-container">
+
+    <h2>
+        {% if transport_type == "private Travellers" %}
+            Add Private Travel Service
+        {% else %}
+            Add Vehicle Route
+        {% endif %}
+    </h2>
+
+    {% if transport_type == "private Travellers" %}
+        <p class="service-note">
+            Enter the starting and destination cities for your private
+            travel service. No fixed pickup or drop-off locations are required.
+        </p>
+    {% else %}
+        <p class="service-note">
+            Enter both cities and select their exact locations on the map.
+        </p>
+    {% endif %}
+
+    <form
+        action="{% if transport_type == 'private Travellers' %}/add_private_route{% else %}/add_route{% endif %}"
+        method="POST"
+        id="routeForm">
+
+        <input type="hidden" name="vehicle_id" value="{{ vehicle_id }}">
+
+        <div class="form-group">
+            <label>Starting City</label>
+            <input
+                type="text"
+                name="From"
+                id="fromCity"
+                placeholder="Example: Karachi"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Destination City</label>
+            <input
+                type="text"
+                name="Towards"
+                id="towardsCity"
+                placeholder="Example: Hyderabad"
+                required>
+        </div>
+
+        {% if transport_type != "private Travellers" %}
+
+        <div class="location-section">
+
+            <h3>Choose Starting Pickup Location</h3>
+
+            <button
+                type="button"
+                class="select-location"
+                id="fromButton"
+                onclick="selectLocation('from')">
+                Select Starting Pickup
+            </button>
+
+            <div class="coordinates" id="fromCoordinates">
+                No starting location selected.
+            </div>
+
+            <input type="hidden"
+                   name="from_latitude"
+                   id="fromLatitude"
+                   required>
+
+            <input type="hidden"
+                   name="from_longitude"
+                   id="fromLongitude"
+                   required>
+
+        </div>
+
+        <div class="location-section">
+
+            <h3>Choose Destination Drop-off Location</h3>
+
+            <button
+                type="button"
+                class="select-location"
+                id="towardsButton"
+                onclick="selectLocation('towards')">
+                Select Destination Drop-off
+            </button>
+
+            <div class="coordinates" id="towardsCoordinates">
+                No destination location selected.
+            </div>
+
+            <input type="hidden"
+                   name="toward_latitude"
+                   id="towardLatitude"
+                   required>
+
+            <input type="hidden"
+                   name="toward_longitude"
+                   id="towardLongitude"
+                   required>
+
+        </div>
+
+        <h3 style="margin-top:30px;color:#d6ad60;">
+            Select Locations on OpenStreetMap
+        </h3>
+
+        <p id="map-message">
+            First select which location you want to mark,
+            then click that point on the map.
+        </p>
+
+        <div id="map"></div>
+
+        {% endif %}
+
+        <button type="submit" class="submit-btn">
+            {% if transport_type == "private Travellers" %}
+                Save Private Travel Service
+            {% else %}
+                Save Public Route
+            {% endif %}
+        </button>
+
+    </form>
+
+</div>
+
+{% if transport_type != "private Travellers" %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    let activeLocation = null;
+
+    let fromMarker = null;
+    let towardsMarker = null;
+
+    // Initialize map
+    const map = L.map('map').setView([24.8607, 67.0011], 11);
+
+    // OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    // Select location
+    function selectLocation(type) {
+
+        activeLocation = type;
+
+        document.getElementById("fromButton").classList.toggle(
+            "active", type === "from"
+        );
+
+        document.getElementById("towardsButton").classList.toggle(
+            "active", type === "towards"
+        );
+
+        document.getElementById("map-message").textContent =
+            type === "from"
+            ? "Click the map to select the starting pickup point."
+            : "Click the map to select the destination drop-off point.";
+    }
+
+    // Handle map clicks
+    map.on('click', function(event) {
+
+        if (!activeLocation) {
+            alert("First select Starting Pickup or Destination Drop-off.");
+            return;
+        }
+
+        const latitude = event.latlng.lat;
+        const longitude = event.latlng.lng;
+
+        if (activeLocation === "from") {
+
+            document.getElementById("fromLatitude").value = latitude;
+            document.getElementById("fromLongitude").value = longitude;
+
+            document.getElementById("fromCoordinates").textContent =
+                `Latitude: ${latitude.toFixed(6)} | Longitude: ${longitude.toFixed(6)}`;
+
+            if (fromMarker) {
+                map.removeLayer(fromMarker);
+            }
+
+            fromMarker = L.marker([latitude, longitude])
+                .addTo(map)
+                .bindPopup("Starting Pickup")
+                .openPopup();
+        }
+
+        else if (activeLocation === "towards") {
+
+            document.getElementById("towardLatitude").value = latitude;
+            document.getElementById("towardLongitude").value = longitude;
+
+            document.getElementById("towardsCoordinates").textContent =
+                `Latitude: ${latitude.toFixed(6)} | Longitude: ${longitude.toFixed(6)}`;
+
+            if (towardsMarker) {
+                map.removeLayer(towardsMarker);
+            }
+
+            towardsMarker = L.marker([latitude, longitude])
+                .addTo(map)
+                .bindPopup("Destination Drop-off")
+                .openPopup();
+        }
+
+    });
+
+    // Validate public route
+    document.getElementById("routeForm").addEventListener("submit", function(event) {
+
+        const fromLat = document.getElementById("fromLatitude").value;
+        const fromLng = document.getElementById("fromLongitude").value;
+
+        const toLat = document.getElementById("towardLatitude").value;
+        const toLng = document.getElementById("towardLongitude").value;
+
+        if (!fromLat || !fromLng || !toLat || !toLng) {
+
+            event.preventDefault();
+
+            alert("Please select both locations on the map.");
+        }
+
+    });
+
+    // Fix map sizing
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 200);
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
