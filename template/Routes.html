@@ -128,10 +128,6 @@
             font-size: 13px;
         }
 
-        .leaflet-control-attribution {
-            font-size: 10px !important;
-        }
-
         .service-note {
             color: #999;
             line-height: 1.5;
@@ -178,10 +174,17 @@
         </p>
     {% endif %}
 
-    <form
-        action="{% if transport_type == 'private Travellers' %}/add_private_route{% else %}/add_route{% endif %}"
-        method="POST"
-        id="routeForm">
+    <!-- PRIVATE TRAVELLERS FORM -->
+    {% if transport_type == "private Travellers" %}
+
+    <form action="/add_private_route" method="POST" id="routeForm">
+
+    {% else %}
+
+    <!-- PUBLIC TRANSPORT FORM -->
+    <form action="/add_route" method="POST" id="routeForm">
+
+    {% endif %}
 
         <input type="hidden" name="vehicle_id" value="{{ vehicle_id }}">
 
@@ -190,7 +193,6 @@
             <input
                 type="text"
                 name="From"
-                id="fromCity"
                 placeholder="Example: Karachi"
                 required>
         </div>
@@ -200,11 +202,11 @@
             <input
                 type="text"
                 name="Towards"
-                id="towardsCity"
                 placeholder="Example: Hyderabad"
                 required>
         </div>
 
+        <!-- ONLY PUBLIC TRANSPORT NEEDS MAP LOCATIONS -->
         {% if transport_type != "private Travellers" %}
 
         <div class="location-section">
@@ -288,6 +290,7 @@
 
 </div>
 
+<!-- MAP SCRIPT ONLY FOR PUBLIC TRANSPORT -->
 {% if transport_type != "private Travellers" %}
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -299,16 +302,13 @@
     let fromMarker = null;
     let towardsMarker = null;
 
-    // Initialize map
     const map = L.map('map').setView([24.8607, 67.0011], 11);
 
-    // OpenStreetMap tiles
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19
     }).addTo(map);
 
-    // Select location
     function selectLocation(type) {
 
         activeLocation = type;
@@ -327,7 +327,6 @@
             : "Click the map to select the destination drop-off point.";
     }
 
-    // Handle map clicks
     map.on('click', function(event) {
 
         if (!activeLocation) {
@@ -376,7 +375,6 @@
 
     });
 
-    // Validate public route
     document.getElementById("routeForm").addEventListener("submit", function(event) {
 
         const fromLat = document.getElementById("fromLatitude").value;
@@ -386,15 +384,12 @@
         const toLng = document.getElementById("towardLongitude").value;
 
         if (!fromLat || !fromLng || !toLat || !toLng) {
-
             event.preventDefault();
-
             alert("Please select both locations on the map.");
         }
 
     });
 
-    // Fix map sizing
     setTimeout(function() {
         map.invalidateSize();
     }, 200);

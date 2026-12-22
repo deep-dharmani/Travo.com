@@ -48,8 +48,8 @@ def search_route(request:Request,From:str=Form(...),Towards:str=Form(...),db:Ses
     ending_destination=Towards.strip().lower()
     private_vehicles:vehicles=db.query(vehicles).join(routesmodel,vehicles.id==routesmodel.vehicle_id)\
 .filter(routesmodel.From==starting_city,routesmodel.Towards==ending_destination,vehicles.Transport_type=="private Travellers",\
-routesmodel.from_latitude.isnot(None),routesmodel.from_longitude.isnot(None),routesmodel.toward_latitude.isnot(None),routesmodel\
-.toward_longitude.isnot(None),vehicles.Available=="true").all()
+routesmodel.from_latitude.is_(None),routesmodel.from_longitude.is_(None),routesmodel.toward_latitude.is_(None),routesmodel\
+.toward_longitude.is_(None),vehicles.Available=="true").all()
     public_vehicles:vehicles=db.query(vehicles).join(routesmodel,vehicles.id==routesmodel.vehicle_id)\
     .filter(routesmodel.From==starting_city,routesmodel.Towards==ending_destination,vehicles.Transport_type=="Public",\
     routesmodel.from_latitude.isnot(None),routesmodel.from_longitude.isnot(None),routesmodel.toward_latitude.isnot(None),routesmodel\

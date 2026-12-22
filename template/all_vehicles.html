@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,7 +86,7 @@
 
         .vehicle-info h2 {
             font-size: 20px;
-            margin-bottom: 12px;
+            margin: 12px 0;
         }
 
         .vehicle-info p {
@@ -95,7 +95,12 @@
             margin: 8px 0;
         }
 
-        /* Availability styling */
+        .preview-vehicles {
+            color: #d6a75c;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
         .availability-form {
             padding: 0 20px 20px;
             display: flex;
@@ -175,6 +180,7 @@
 <main>
 
     <h1>Your Vehicles</h1>
+
     <p class="subtitle">
         Manage all vehicles registered under your transport business.
     </p>
@@ -195,9 +201,12 @@
             >
 
             <div class="vehicle-info">
-                <a href="/all_routes?vehicle_id={{ vehicle.id }}" class="preview-vehicles">
+
+                <a href="/all_routes?vehicle_id={{ vehicle.id }}"
+                   class="preview-vehicles">
                     Preview Routes →
                 </a>
+
                 <h2>{{ vehicle.vehicle_name }}</h2>
 
                 <p>
@@ -210,32 +219,42 @@
                     {{ vehicle.Transport_type }}
                 </p>
 
+                <p>
+                    <strong>Current Availability:</strong>
+
+                    {% if vehicle.Available %}
+                        <span style="color:#55d69e;">Available</span>
+                    {% else %}
+                        <span style="color:#e58b8b;">Unavailable</span>
+                    {% endif %}
+                </p>
+
             </div>
 
-            <!-- Vehicle Availability -->
             <form class="availability-form"
                   onsubmit="return false;">
 
-                <input type="hidden"
-                       name="vehical_plate_no"
-                       value="{{ vehicle.plate_no }}">
+                <label>Change Vehicle Availability</label>
 
-                <label>Vehicle Availability</label>
-                <select name="new_availability"
-                        onchange="updateAvailability(this, '{{ vehicle.plate_no }}')"
-                        class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}">
+                <select
+                    name="new_availability"
+                    class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}"
+                    onchange="updateAvailability(this, '{{ vehicle.plate_no }}')">
 
-                    <option value="False"
-                        {% if vehicle.Available == False %}selected{% endif %}>
+                    <option
+                        value="False"
+                        {% if not vehicle.Available %}selected{% endif %}>
                         Unavailable
                     </option>
-                
-                    <option value="True"
-                        {% if vehicle.Available == True %}selected{% endif %}>
+
+                    <option
+                        value="True"
+                        {% if vehicle.Available %}selected{% endif %}>
                         Available
                     </option>
-                
+
                 </select>
+
             </form>
 
         </div>
@@ -248,8 +267,11 @@
 
     <div class="empty">
         <h2>No Vehicles Added Yet</h2>
+
         <p>Start by registering your first transport vehicle.</p>
+
         <br>
+
         <a href="/add_vehicle" class="add-btn">
             Add Your First Vehicle
         </a>
@@ -258,14 +280,21 @@
     {% endif %}
 
 </main>
+
 <script>
 async function updateAvailability(select, plateNo) {
+
+    const previousValue = select.dataset.previousValue || select.value;
+
     const formData = new FormData();
 
     formData.append("vehical_plate_no", plateNo);
     formData.append("new_availability", select.value);
 
+    select.disabled = true;
+
     try {
+
         const response = await fetch("/edit_availability", {
             method: "POST",
             body: formData
@@ -275,13 +304,39 @@ async function updateAvailability(select, plateNo) {
             throw new Error("Update failed");
         }
 
-        select.classList.toggle("available", select.value === "true");
-        select.classList.toggle("unavailable", select.value === "false");
+        const isAvailable = select.value === "True";
+
+        select.classList.toggle("available", isAvailable);
+        select.classList.toggle("unavailable", !isAvailable);
+
+        select.dataset.previousValue = select.value;
+
+        alert(
+            isAvailable
+                ? "Vehicle is now Available."
+                : "Vehicle is now Unavailable."
+        );
 
     } catch (error) {
-        alert("Could not update availability.");
+
+        select.value = previousValue;
+
+        const isAvailable = previousValue === "True";
+
+        select.classList.toggle("available", isAvailable);
+        select.classList.toggle("unavailable", !isAvailable);
+
+        alert("Could not update availability. Please try again.");
+
+    } finally {
+        select.disabled = false;
     }
 }
+
+document.querySelectorAll(".availability-form select").forEach(select => {
+    select.dataset.previousValue = select.value;
+});
 </script>
+
 </body>
 </html>

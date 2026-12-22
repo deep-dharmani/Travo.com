@@ -37,7 +37,8 @@ def edit_availability(request:Request,db:Session=Depends(get_db),new_availabilit
         raise HTTPException(400,"Having no any bussiness")
     vehicle=db.query(vehicles).filter(vehicles.bussiness_id==bussiness.id,vehicles.plate_no==body.vehical_plate_no).first()
     if not vehicle:
-        raise HTTPException(400,"vehicle unavailable")
+        raise HTTPException(404,"vehicle Not found")
     vehicle.Available=new_availability
     db.commit()
+    db.refresh(vehicle)
     return Response(status_code=204)
