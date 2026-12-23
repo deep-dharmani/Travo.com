@@ -49,10 +49,10 @@ def search_route(request:Request,From:str=Form(...),Towards:str=Form(...),db:Ses
     private_vehicles:vehicles=db.query(vehicles).join(routesmodel,vehicles.id==routesmodel.vehicle_id)\
 .filter(routesmodel.From==starting_city,routesmodel.Towards==ending_destination,vehicles.Transport_type=="private Travellers",\
 routesmodel.from_latitude.is_(None),routesmodel.from_longitude.is_(None),routesmodel.toward_latitude.is_(None),routesmodel\
-.toward_longitude.is_(None),vehicles.Available=="true").all()
+.toward_longitude.is_(None),vehicles.Available.is_(True)).all()
     public_vehicles:vehicles=db.query(vehicles).join(routesmodel,vehicles.id==routesmodel.vehicle_id)\
     .filter(routesmodel.From==starting_city,routesmodel.Towards==ending_destination,vehicles.Transport_type=="Public",\
     routesmodel.from_latitude.isnot(None),routesmodel.from_longitude.isnot(None),routesmodel.toward_latitude.isnot(None),routesmodel\
-    .toward_longitude.isnot(None),vehicles.Available=="true").all()
+    .toward_longitude.isnot(None),vehicles.Available.is_(True)).all()
     return template.TemplateResponse(request=request,name="find_routes.HTML",context={"user":user.id,\
 "private_vehicals":private_vehicles,"public_vehicals":public_vehicles,"From":From,"Towards":Towards})

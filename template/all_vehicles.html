@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -191,6 +191,8 @@
 
         {% for vehicle in vehicles %}
 
+        {% set is_available = vehicle.Available|string|lower == "true" %}
+
         <div class="vehicle-card">
 
             <img
@@ -222,7 +224,7 @@
                 <p>
                     <strong>Current Availability:</strong>
 
-                    {% if vehicle.Available %}
+                    {% if is_available %}
                         <span style="color:#55d69e;">Available</span>
                     {% else %}
                         <span style="color:#e58b8b;">Unavailable</span>
@@ -238,18 +240,18 @@
 
                 <select
                     name="new_availability"
-                    class="{% if vehicle.Available %}available{% else %}unavailable{% endif %}"
+                    class="{{ 'available' if is_available else 'unavailable' }}"
                     onchange="updateAvailability(this, '{{ vehicle.plate_no }}')">
 
                     <option
                         value="False"
-                        {% if not vehicle.Available %}selected{% endif %}>
+                        {% if not is_available %}selected{% endif %}>
                         Unavailable
                     </option>
 
                     <option
                         value="True"
-                        {% if vehicle.Available %}selected{% endif %}>
+                        {% if is_available %}selected{% endif %}>
                         Available
                     </option>
 

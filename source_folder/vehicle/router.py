@@ -27,6 +27,8 @@ vehicle_pic:UploadFile=File(...),Transport_type:str=Form(...),Phone_number:str=F
 @vehicle_route.get("/all_vehicles")
 def all_vehicles_(request:Request,db:Session=Depends(get_db),user:model.Verified_users=Depends(controller.authenticate)):
     result= all_vehicles(db,user)
+    for vehcile in result:
+        print(vehcile.plate_no,vehcile.Available,type(vehcile.Available))
     return template.TemplateResponse(request=request,name="all_vehicles.html",context={"vehicles":result,"user":user})
 
 @vehicle_route.post("/edit_availability")

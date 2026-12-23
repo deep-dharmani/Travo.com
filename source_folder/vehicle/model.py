@@ -8,5 +8,5 @@ class vehicles(base):
     vehicle_pic=Column(String,nullable=False)
     Transport_type=Column(String,nullable=False)
     Phone_number=Column(String,nullable=False)
-    Available=Column(Boolean,nullable=False)
+    Available=Column(Boolean,default=False,nullable=False)
     bussiness_id=Column(Integer,ForeignKey("bussinesses.id",ondelete="CASCADE"),nullable=False)
