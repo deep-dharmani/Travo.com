@@ -1,20 +1,16 @@
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Python
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Virtual environments
 venv/
 .venv/
-__pycache__/
-*.pyc
 
-# IDE
-.vscode/
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
+# User uploaded files
+uploads/

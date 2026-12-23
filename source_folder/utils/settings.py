@@ -8,4 +8,7 @@ class setting(BaseSettings):
     Db_connection:str
     SECRET_KEY:str
     ALGORITHM:str
+    MAIL_USERNAME:str
+    MAIL_PASSWORD:str
+    MAIL_FROM:str
 final_setting=setting()
