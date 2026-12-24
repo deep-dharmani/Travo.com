@@ -1,7 +1,6 @@
 from sqlalchemy import Integer,String,Column,DateTime,Boolean
 from sqlalchemy.sql import func
 from source_folder.utils.db import base
-from datetime import datetime,timezone,timedelta
 class usermodel(base):
     __tablename__="All_users_not_verified"
     id=Column(Integer,primary_key=True)
